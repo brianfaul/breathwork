@@ -445,3 +445,4 @@ button { touch-action: manipulation; }
 .share-btn:active { transform: scale(0.98); }
 
 .made-by { margin: 0.5rem 0 0; text-align: center; color: var(--ink-faint); font-size: 0.8rem; letter-spacing: 0.02em; }
+.made-by a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 6px 4px; }
