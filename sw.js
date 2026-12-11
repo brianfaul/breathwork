@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tidal-v21';
+const CACHE_NAME = 'tidal-v22';
 const SHELL = [
   './',
   'index.html',
