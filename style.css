@@ -443,3 +443,5 @@ button { touch-action: manipulation; }
 .share-btn { margin-top: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; color: var(--ink); background: rgba(255,255,255,0.05); font-size: 0.9rem; text-decoration: none; touch-action: manipulation; }
 .share-btn .icon { width: 18px; height: 18px; }
 .share-btn:active { transform: scale(0.98); }
+
+.made-by { margin: 0.5rem 0 0; text-align: center; color: var(--ink-faint); font-size: 0.8rem; letter-spacing: 0.02em; }
