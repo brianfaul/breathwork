@@ -713,7 +713,7 @@ requestAnimationFrame(tick);
 
 })();
 
-// ---- Visitor counter (counts each device once; tries two free services) ----
+// ---- Visitor counter (counts every time the app is opened; tries two free services) ----
 (function () {
   const el = document.getElementById('usageCounter');
   const num = document.getElementById('usageCount');
@@ -721,11 +721,9 @@ requestAnimationFrame(tick);
   const START = 1798; // people who had used the app before the counter was installed
   el.hidden = false;
   num.textContent = START.toLocaleString();
-  let counted = false;
-  try { counted = localStorage.getItem('bw-counted') === '1'; } catch (e) {}
   const sources = [
-    ['https://api.counterapi.dev/v1/brianfaul-breathwork/visitors/' + (counted ? '' : 'up'), (d) => d.count],
-    ['https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/brianfaul-breathwork/visitors', (d) => d.value],
+    ['https://api.counterapi.dev/v1/brianfaul-breathwork/visitors/' + 'up', (d) => d.count],
+    ['https://abacus.jasoncameron.dev/' + 'hit' + '/brianfaul-breathwork/visitors', (d) => d.value],
   ];
   const timeout = (ms) => (window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
   (async () => {
@@ -736,7 +734,6 @@ requestAnimationFrame(tick);
         const n = pick(await r.json());
         if (typeof n !== 'number') continue;
         num.textContent = (START + n).toLocaleString();
-        if (!counted) { try { localStorage.setItem('bw-counted', '1'); } catch (e) {} }
         return;
       } catch (e) {}
     }
