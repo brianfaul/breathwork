@@ -718,9 +718,9 @@ requestAnimationFrame(tick);
   const el = document.getElementById('usageCounter');
   const num = document.getElementById('usageCount');
   if (!el || !num) return;
+  const START = 1798; // people who had used the app before the counter was installed
   el.hidden = false;
   num.textContent = START.toLocaleString();
-  const START = 1798; // people who had used the app before the counter was installed
   let counted = false;
   try { counted = localStorage.getItem('bw-counted') === '1'; } catch (e) {}
   const sources = [
