@@ -719,7 +719,8 @@ requestAnimationFrame(tick);
   const num = document.getElementById('usageCount');
   if (!el || !num) return;
   el.hidden = false;
-  num.textContent = '…';
+  num.textContent = START.toLocaleString();
+  const START = 1798; // people who had used the app before the counter was installed
   let counted = false;
   try { counted = localStorage.getItem('bw-counted') === '1'; } catch (e) {}
   const sources = [
@@ -734,11 +735,11 @@ requestAnimationFrame(tick);
         if (!r.ok) continue;
         const n = pick(await r.json());
         if (typeof n !== 'number') continue;
-        num.textContent = n.toLocaleString();
+        num.textContent = (START + n).toLocaleString();
         if (!counted) { try { localStorage.setItem('bw-counted', '1'); } catch (e) {} }
         return;
       } catch (e) {}
     }
-    num.textContent = '–';
+    num.textContent = START.toLocaleString();
   })();
 })();
