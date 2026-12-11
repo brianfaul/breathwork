@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tidal-v23';
+const CACHE_NAME = 'tidal-v24';
 const SHELL = [
   './',
   'index.html',
@@ -18,7 +18,7 @@ const SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
   );
 });
 

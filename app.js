@@ -713,21 +713,32 @@ requestAnimationFrame(tick);
 
 })();
 
-// ---- Visitor counter (counts each device once; fails silently if offline) ----
+// ---- Visitor counter (counts each device once; tries two free services) ----
 (function () {
-  const BASE = 'https://api.counterapi.dev/v1/brianfaul-breathwork/visitors/';
   const el = document.getElementById('usageCounter');
   const num = document.getElementById('usageCount');
   if (!el || !num) return;
+  el.hidden = false;
+  num.textContent = '…';
   let counted = false;
   try { counted = localStorage.getItem('bw-counted') === '1'; } catch (e) {}
-  fetch(BASE + (counted ? '' : 'up'), { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((d) => {
-      if (typeof d.count !== 'number') return;
-      num.textContent = d.count.toLocaleString();
-      el.hidden = false;
-      if (!counted) { try { localStorage.setItem('bw-counted', '1'); } catch (e) {} }
-    })
-    .catch(() => {});
+  const sources = [
+    ['https://api.counterapi.dev/v1/brianfaul-breathwork/visitors/' + (counted ? '' : 'up'), (d) => d.count],
+    ['https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/brianfaul-breathwork/visitors', (d) => d.value],
+  ];
+  const timeout = (ms) => (window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
+  (async () => {
+    for (const [url, pick] of sources) {
+      try {
+        const r = await fetch(url, { cache: 'no-store', signal: timeout(8000) });
+        if (!r.ok) continue;
+        const n = pick(await r.json());
+        if (typeof n !== 'number') continue;
+        num.textContent = n.toLocaleString();
+        if (!counted) { try { localStorage.setItem('bw-counted', '1'); } catch (e) {} }
+        return;
+      } catch (e) {}
+    }
+    num.textContent = '–';
+  })();
 })();
