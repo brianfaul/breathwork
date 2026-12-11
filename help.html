@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d33">
+<title>Anchor – Ride the wave</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{--navy:#0b1d33;--navy2:#12304f;--sea:#1c4a73;--light:#ffd89b;--text:#e9f1f8;--mute:#9db4c9;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body{background:linear-gradient(180deg,#0b1d33 0%,#0e2745 60%,#123456 100%);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:560px;margin:0 auto;padding:18px 18px 110px;min-height:100vh}
+.screen{display:none;animation:fade .5s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:1.9rem;line-height:1.2;margin:.3rem 0 .5rem;font-weight:600}
+h2{font-size:1.4rem;margin:.3rem 0 .6rem;font-weight:600}
+p{margin:.5rem 0;color:var(--text)}
+.mute{color:var(--mute)}
+.center{text-align:center}
+.logo{display:flex;justify-content:center;margin:10px 0 0}
+.glow{width:10px;height:10px;border-radius:50%;background:var(--light);box-shadow:0 0 22px 8px rgba(255,216,155,.45);margin:0 auto 14px;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px 14px rgba(255,216,155,.6)}}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:16px 18px;margin:10px 0;font-size:1.05rem;cursor:pointer;font-family:inherit}
+.btn:active{background:rgba(255,255,255,.14)}
+.btn small{display:block;color:var(--mute);font-size:.88rem;margin-top:2px}
+.btn.main{background:linear-gradient(135deg,#ffd89b,#f4b66a);color:#1b2a3a;border:none;font-weight:600;text-align:center}
+.btn.main small{color:#3b4b5b}
+.btn.ghost{background:transparent;text-align:center;color:var(--mute)}
+.back{background:none;border:none;color:var(--mute);font-size:1rem;padding:8px 0;cursor:pointer;font-family:inherit}
+.big{font-size:1.6rem;text-align:center;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.alert{border-color:rgba(255,150,120,.6);background:rgba(255,120,90,.1)}
+.sea{position:relative;height:130px;overflow:hidden;border-radius:18px;margin:14px 0;background:linear-gradient(#12304f,#0b1d33);border:1px solid var(--line)}
+.sea svg{position:absolute;left:0;bottom:0;width:200%;height:90px;animation:drift 9s linear infinite}
+.sea svg.b{height:70px;opacity:.55;animation-duration:14s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+.anchor{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 0 8px rgba(255,216,155,.5))}
+.timer{font-size:2.6rem;text-align:center;font-weight:300;letter-spacing:2px;margin:6px 0}
+.step{font-size:1.35rem;text-align:center;min-height:6.5em;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.dots i.on{background:var(--light)}
+input,textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font-size:1rem;font-family:inherit;margin:6px 0}
+.num{font-size:1.25rem;font-weight:600;color:var(--light)}
+a.call{color:var(--light);text-decoration:none}
+.vbtn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:5;background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:7px 13px;font-size:.9rem;font-family:inherit;cursor:pointer}
+select{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font-size:1rem;font-family:inherit;margin:6px 0}
+select option{color:#111}
+.sos{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0b1d33 40%)}
+.sos button{max-width:560px;margin:0 auto;display:block;width:100%;background:#2a1f2b;border:1px solid rgba(255,150,120,.55);color:#ffd3c6;border-radius:14px;padding:13px;font-size:1rem;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<button class="vbtn" id="vbtn" onclick="toggleVoice()">Voice on</button>
+<div id="vnote" style="display:none;position:fixed;top:52px;left:12px;right:12px;z-index:5;background:#2a1f2b;border:1px solid rgba(255,150,120,.55);color:#ffd3c6;border-radius:12px;padding:10px 12px;font-size:.88rem">Sound could not play. Tap Voice on again and check your phone volume. Everything else works.</div>
+<div id="app">
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <div class="logo"><div class="glow"></div></div>
+  <p class="center mute" style="letter-spacing:3px;text-transform:uppercase;font-size:.85rem;margin:0 0 6px">Anchor</p>
+  <h1 class="center">You're here.<br>That matters.</h1>
+  <p class="center mute">Nothing to sign up for. No typing needed. Works with no data or signal. Let's hold steady together until this passes.</p>
+  <button class="btn main" onclick="go('checkin')">Help me right now<small>Start here</small></button>
+  <a class="btn" href="index.html" style="text-decoration:none">Just breathe with me<small>Opens the breathing guide</small></a>
+  <button class="btn" onclick="go('wave')">Ride out a craving<small>A 20-minute wave timer</small></button>
+  <button class="btn" onclick="go('mine')">My reason &amp; my person<small>Set these when you're calm</small></button>
+  <a class="btn ghost" href="index.html" style="text-decoration:none">← Back to the breathing app</a>
+</section>
+
+<!-- CHECK-IN -->
+<section class="screen" id="checkin">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2>What's happening right now?</h2>
+  <p class="mute">There's no wrong answer. Pick the closest one.</p>
+  <button class="btn" onclick="route('panic')">My heart is racing / I'm panicking</button>
+  <button class="btn" onclick="route('craving')">I want to use or drink</button>
+  <button class="btn" onclick="route('shame')">I'm spiralling: shame, guilt, "I've ruined it"</button>
+  <button class="btn" onclick="route('lonely')">I'm alone and it's heavy</button>
+  <button class="btn" onclick="go('safety')">I'm thinking of hurting myself</button>
+</section>
+
+<!-- ROUTED MESSAGE -->
+<section class="screen" id="route">
+  <button class="back" onclick="go('checkin')">← Back</button>
+  <h2 id="r-title"></h2>
+  <p id="r-body"></p>
+  <div id="r-extra"></div>
+  <button class="btn main" id="r-go">Start<small id="r-sub"></small></button>
+  <button class="btn" onclick="go('people')">I'd rather talk to a person</button>
+</section>
+
+<!-- GROUND -->
+<section class="screen" id="ground">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2 class="center">Come back to this room</h2>
+  <div class="dots" id="g-dots"></div>
+  <div class="step" id="g-step"></div>
+  <button class="btn main" id="g-next" onclick="nextGround()">Done, next</button>
+  <p class="center mute" style="font-size:.9rem">Take your time. Say each one out loud if you can.</p>
+</section>
+
+<!-- WAVE -->
+<section class="screen" id="wave">
+  <button class="back" onclick="stopAll();go('home')">← Back</button>
+  <h2 class="center">Ride the wave</h2>
+  <div class="sea">
+    <svg viewBox="0 0 800 90" preserveAspectRatio="none"><path d="M0 45 Q100 0 200 45 T400 45 T600 45 T800 45 V90 H0Z" fill="#1c4a73"/></svg>
+    <svg class="b" viewBox="0 0 800 70" preserveAspectRatio="none"><path d="M0 35 Q100 70 200 35 T400 35 T600 35 T800 35 V70 H0Z" fill="#2a6597"/></svg>
+    <div class="anchor">⚓</div>
+  </div>
+  <div class="timer" id="w-time">20:00</div>
+  <p class="big" id="w-msg" style="min-height:6em;font-size:1.25rem">A craving is a wave. It rises, peaks and falls, usually within 20 to 30 minutes. You don't have to fight it. Just stay on the surface and let it pass.</p>
+  <div class="card" id="w-why" style="display:none"><b>Your reason:</b><br><span id="w-why-t"></span></div>
+  <button class="btn main" id="w-btn" onclick="startWave()">Start the wave timer</button>
+  <button class="btn" onclick="go('people')">I need a person</button>
+</section>
+
+<!-- PEOPLE -->
+<section class="screen" id="people">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2>Reach a real person</h2>
+  <p class="mute">Calling is brave, and it's what these lines are for. All are South African and free to call.</p>
+  <div class="card" id="p-mine" style="display:none"></div>
+  <div class="card"><b>Suicide Crisis Helpline (SADAG), 24 hours</b><br><a class="call num" href="tel:0800567567">0800 567 567</a></div>
+  <div class="card"><b>Substance Abuse Helpline, 24 hours</b><br><a class="call num" href="tel:0800121314">0800 12 13 14</a> <span class="mute">or SMS 32312</span></div>
+  <div class="card"><b>LifeLine National Counselling Line</b><br><a class="call num" href="tel:0861322322">0861 322 322</a></div>
+  <div class="card"><b>Alcoholics Anonymous (24/7)</b><br><a class="call num" href="tel:0861435722">0861 435 722</a></div>
+  <div class="card"><b>Netcare Akeso Crisis Line, 24 hours</b><br><a class="call num" href="tel:0861435787">0861 435 787</a></div>
+  <div class="card alert"><b>Emergency</b><br><a class="call num" href="tel:112">112</a> <span class="mute">from a cell phone</span> · <a class="call num" href="tel:10177">10177</a> <span class="mute">ambulance</span></div>
+  <p class="mute" style="font-size:.88rem">If tapping a number doesn't dial on your phone, just dial it by hand.</p>
+</section>
+
+<!-- SAFETY -->
+<section class="screen" id="safety">
+  <button class="back" onclick="go('checkin')">← Back</button>
+  <h2>I'm really glad you're still here.</h2>
+  <p>Thoughts like these are a sign of how much pain you're in, and they can pass. You don't have to be alone with them tonight.</p>
+  <p><b>Please call now.</b> A trained person will listen, and it's free.</p>
+  <div class="card alert"><b>Suicide Crisis Helpline, 24 hours</b><br><a class="call num" href="tel:0800567567">0800 567 567</a></div>
+  <div class="card alert"><b>If you're in immediate danger</b><br><a class="call num" href="tel:112">112</a> or <a class="call num" href="tel:10177">10177</a></div>
+  <p>Move anything you could hurt yourself with out of reach, and be near another person if you can: wake someone, go to a neighbour.</p>
+  <button class="btn" onclick="go('people')">More helplines and my own person</button>
+</section>
+
+<!-- MINE -->
+<section class="screen" id="mine">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2>Set these when you're calm</h2>
+  <p class="mute">They stay only on this phone. Nothing is sent anywhere. At 3am, they'll be here waiting.</p>
+  <div class="card">
+    <b>Why am I doing this?</b>
+    <textarea id="why" rows="3" placeholder="e.g. So my kids see me sober at Christmas"></textarea>
+  </div>
+  <div class="card">
+    <b>One person I can reach</b>
+    <input id="pname" placeholder="Name (sponsor, friend, family)">
+    <input id="pnum" type="tel" inputmode="tel" placeholder="Phone number">
+  </div>
+  <div class="card">
+    <b>Voice</b>
+    <p class="mute" style="margin:2px 0">Choose the voice that feels calmest. The recorded voices work offline.</p>
+    <select id="vsel" onchange="chooseVoice()">
+      <option value="nicole">Soft and breathy (recorded)</option>
+      <option value="emma">Warm British (recorded)</option>
+      <option value="device">Phone voice</option>
+    </select>
+    <button class="btn" style="margin:6px 0 0;text-align:center" onclick="speak('You are safe. Slow breath in, and a long breath out.',true)">Hear this voice</button>
+  </div>
+  <button class="btn main" onclick="saveMine()">Save</button>
+  <p class="center mute" id="saved"></p>
+</section>
+
+</div>
+
+<div class="sos"><button onclick="go('people')">I need a person now</button></div>
+
+<script src="anchor-audio.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var timers=[];
+function stopAll(){stopAudio();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[];if(waveTimer){clearInterval(waveTimer);waveTimer=null;$('w-btn').textContent='Start the wave timer';$('w-time').textContent='20:00'}}
+function go(id){if(id==='breathe'){location.href='index.html';return}if(id!=='wave')stopAll();document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);if(id==='safety')speak("I'm really glad you're still here. Please call the suicide crisis helpline now, on zero eight hundred, five six seven, five six seven. If you are in immediate danger, call one one two.");if(id==='people')loadPeople();if(id==='mine'){loadMine();fillVoices()}if(id==='wave')loadWhy();if(id==='ground')startGround()}
+
+/* voice */
+var voiceOn=store.get('anchor_voice')!=='off';
+var voiceKey=store.get('anchor_vkey')||'nicole';
+var player=new Audio(),unlocked=false,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+player.preload='auto';
+function unlockAudio(){if(unlocked)return;unlocked=true;try{player.src=SIL;var p=player.play();if(p&&p.catch)p.catch(function(){unlocked=false})}catch(e){unlocked=false}}
+['touchstart','touchend','pointerdown','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlockAudio,{passive:true})});
+function stopAudio(){try{player.pause()}catch(e){}}
+function playClip(t){var set=window.AUDIO&&AUDIO[voiceKey];if(!set||!set[t])return false;
+  try{try{speechSynthesis.cancel()}catch(e){}player.pause();player.src='data:audio/mpeg;base64,'+set[t];player.currentTime=0;var p=player.play();
+    if(p&&p.then)p.then(function(){$('vnote').style.display='none'}).catch(function(){$('vnote').style.display='block'});return true}catch(e){return false}}
+function hasTTS(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
+function pickVoice(){if(!hasTTS())return null;var vs=speechSynthesis.getVoices()||[],i,j;
+  var best=['Google UK English Female','Samantha','Karen','Moira','Tessa','Serena','Fiona','Susan','Hazel','Google US English','Zira'];
+  for(j=0;j<best.length;j++)for(i=0;i<vs.length;i++)if(vs[i].name.indexOf(best[j])>-1)return vs[i];
+  for(i=0;i<vs.length;i++)if(/en/i.test(vs[i].lang)&&/female|woman/i.test(vs[i].name))return vs[i];
+  for(i=0;i<vs.length;i++)if(/^en/i.test(vs[i].lang))return vs[i];
+  return null}
+function speak(t,force){if(!voiceOn&&!force)return;
+  if(voiceKey!=='device'&&playClip(t))return;
+  if(!hasTTS())return;
+  try{stopAudio();speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.8;u.pitch=.95;var v=pickVoice();if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u)}catch(e){}}
+function toggleVoice(){voiceOn=!voiceOn;store.set('anchor_voice',voiceOn?'on':'off');updVoiceBtn();if(voiceOn)speak('Voice on.',true);else{stopAudio();try{speechSynthesis.cancel()}catch(e){}}}
+function updVoiceBtn(){$('vbtn').textContent=voiceOn?'Voice on':'Voice off'}
+function fillVoices(){var sel=$('vsel');if(sel)sel.value=voiceKey}
+function chooseVoice(){voiceKey=$('vsel').value;store.set('anchor_vkey',voiceKey);speak('You are safe. Slow breath in, and a long breath out.',true)}
+updVoiceBtn();
+
+/* routing */
+var routes={
+panic:{t:"Your body is sounding an alarm.",b:"It feels dangerous, but panic is a surge of adrenaline. It peaks and it passes, usually within minutes. You are not dying and you are not losing control. First, let's slow your breathing.",go:'breathe',sub:"Opens the breathing guide. Tap Begin."},
+craving:{t:"A craving is a wave, not an order.",b:"It will feel urgent, but cravings rise, peak and fall, usually within 20 to 30 minutes. You don't have to win forever. You only have to get through this wave.",extra:'<div class="card alert"><b>Heavy daily drinker?</b> If you are shaking, sweating, seeing or hearing things, confused, or have had seizures when you stop, do not go through withdrawal alone. Call 112 or go to the nearest clinic or hospital. Stopping suddenly can be dangerous.</div>',go:'wave',sub:"20-minute timer with steady messages"},
+shame:{t:"Shame lies loudest at night.",b:"A slip, a bad day or a terrible thought doesn't erase who you are or the work you've done. Shame says \"you are bad.\" The truth is \"you are hurting.\" Let's settle your body first, then the mind can follow.",go:'ground',sub:"5-4-3-2-1 grounding"},
+lonely:{t:"You're not alone right now.",b:"Loneliness at this hour feels permanent, but it isn't. Let's get you grounded, and then I'll help you reach a real voice. One call or one text is enough.",go:'ground',sub:"5-4-3-2-1 grounding, then a person"}
+};
+function route(k){var r=routes[k];$('r-title').textContent=r.t;$('r-body').textContent=r.b;$('r-extra').innerHTML=r.extra||'';$('r-sub').textContent=r.sub;$('r-go').onclick=function(){go(r.go)};go('route');speak(r.t+' '+r.b)}
+
+/* grounding */
+var gsteps=[
+"Look around. Name 5 things you can see.",
+"Notice 4 things you can touch. Feel the fabric, the floor, your own hands.",
+"Listen. Name 3 things you can hear, near or far.",
+"Find 2 things you can smell. Or recall 2 smells you love.",
+"Name 1 thing you can taste, or take one slow sip of water.",
+"You're here. You're present. You're safe in this moment. Take one more slow breath."];
+var gi=0;
+function startGround(){gi=0;showGround()}
+function showGround(){$('g-step').textContent=gsteps[gi];speak(gsteps[gi]);var d='';for(var i=0;i<gsteps.length;i++)d+='<i class="'+(i<=gi?'on':'')+'"></i>';$('g-dots').innerHTML=d;$('g-next').textContent=gi===gsteps.length-1?'Reach a person':'Done, next'}
+function nextGround(){if(gi>=gsteps.length-1){go('people');return}gi++;showGround()}
+
+/* wave */
+var waveTimer=null;
+var wmsgs=[
+"A craving is a wave. It rises, peaks and falls. You are only riding it, not fighting it.",
+"Notice where you feel it: chest, stomach, hands? Just watch it, like weather.",
+"You've survived every craving so far. This one will end too.",
+"Drink some water. Move to a different room. Change your position.",
+"The wave is peaking. That means the other side is closer than it feels.",
+"You don't have to decide anything for the next few minutes.",
+"If you can, text or call your person. You don't have to explain, just say \"I'm struggling.\"",
+"It's already getting lighter. You are doing the hard thing.",
+"Slow breath in… long breath out. Anchor steady beneath the surface."];
+function startWave(){
+  if(waveTimer){stopAll();return}
+  var left=20*60,mi=0;$('w-btn').textContent='Stop';
+  function render(){var m=Math.floor(left/60),s=left%60;$('w-time').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  render();$('w-msg').textContent=wmsgs[0];speak(wmsgs[0]);
+  waveTimer=setInterval(function(){
+    left--;render();
+    if(left%120===0&&left>0){mi=(mi+1)%wmsgs.length;$('w-msg').textContent=wmsgs[mi];speak(wmsgs[mi])}
+    if(left<=0){clearInterval(waveTimer);waveTimer=null;$('w-msg').textContent="The wave has passed. You did that. Be proud. If another one comes, you know how to ride it.";speak($('w-msg').textContent);$('w-btn').textContent='Start again';$('w-time').textContent='00:00'}
+  },1000);
+}
+function loadWhy(){var w=store.get('anchor_why');$('w-why').style.display=w?'block':'none';$('w-why-t').textContent=w}
+
+/* mine */
+function loadMine(){$('why').value=store.get('anchor_why');$('pname').value=store.get('anchor_pname');$('pnum').value=store.get('anchor_pnum');$('saved').textContent=''}
+function saveMine(){store.set('anchor_why',$('why').value.trim());store.set('anchor_pname',$('pname').value.trim());store.set('anchor_pnum',$('pnum').value.trim());$('saved').textContent='Saved on this phone ✓'}
+function loadPeople(){var n=store.get('anchor_pname'),p=store.get('anchor_pnum'),c=$('p-mine');
+  if(p){c.style.display='block';c.innerHTML='<b>My person'+(n?': '+esc(n):'')+'</b><br><a class="call num" href="tel:'+esc(p.replace(/[^0-9+]/g,''))+'">'+esc(p)+'</a>'}else{c.style.display='none'}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+</script>
+</body>
+</html>

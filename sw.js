@@ -1,9 +1,11 @@
-const CACHE_NAME = 'tidal-v29';
+const CACHE_NAME = 'tidal-v30';
 const SHELL = [
   './',
   'index.html',
   'style.css',
   'app.js',
+  'help.html',
+  'anchor-audio.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
