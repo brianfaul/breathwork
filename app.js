@@ -688,10 +688,12 @@ els.installBtn.addEventListener('click', async () => {
   deferredPrompt = null;
   els.installBtn.hidden = true;
 });
-window.addEventListener('appinstalled', () => { els.installBtn.hidden = true; });
+window.addEventListener('appinstalled', () => { els.installBtn.hidden = true; const t = document.getElementById('installTip'); if (t) t.hidden = true; });
 
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const installTip = document.getElementById('installTip');
+if (installTip && !isStandalone) installTip.hidden = false;
 if (isIOS && !isStandalone && !store.get('iosTipDismissed', false)) {
   els.iosTip.hidden = false;
 }
