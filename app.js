@@ -712,3 +712,22 @@ audio.setMuted(!state.sound);
 requestAnimationFrame(tick);
 
 })();
+
+// ---- Visitor counter (counts each device once; fails silently if offline) ----
+(function () {
+  const BASE = 'https://api.counterapi.dev/v1/brianfaul-breathwork/visitors/';
+  const el = document.getElementById('usageCounter');
+  const num = document.getElementById('usageCount');
+  if (!el || !num) return;
+  let counted = false;
+  try { counted = localStorage.getItem('bw-counted') === '1'; } catch (e) {}
+  fetch(BASE + (counted ? '' : 'up'), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((d) => {
+      if (typeof d.count !== 'number') return;
+      num.textContent = d.count.toLocaleString();
+      el.hidden = false;
+      if (!counted) { try { localStorage.setItem('bw-counted', '1'); } catch (e) {} }
+    })
+    .catch(() => {});
+})();

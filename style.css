@@ -436,3 +436,6 @@ button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .screen { transition: opacity 0.3s linear; transform: none !important; }
 }
+
+.usage-counter { margin: 1.2rem 0 0; text-align: center; color: var(--ink-faint); font-size: 0.85rem; letter-spacing: 0.02em; }
+.usage-counter span { color: var(--ink); font-weight: 600; }
