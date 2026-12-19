@@ -342,7 +342,14 @@
   window.addEventListener('appinstalled', () => { $('installBox').hidden = true; $('installTip').hidden = true; });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => reg.update()).catch(() => {}));
+    // When a new version takes over, reload once (but not while something is playing)
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded || !audio.paused) return;
+      reloaded = true; savePos(true); location.reload();
+    });
   }
 
   /* ---------- Start ---------- */

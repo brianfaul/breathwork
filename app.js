@@ -700,7 +700,17 @@ if (isIOS && !isStandalone && !store.get('iosTipDismissed', false)) {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => reg.update()).catch(() => {});
+  });
+  // When a new version takes over, reload once (but never in the middle of a breathing session)
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    const setup = document.getElementById('setupScreen');
+    if (setup && setup.dataset.visible !== 'true') return;
+    reloaded = true;
+    location.reload();
   });
 }
 
