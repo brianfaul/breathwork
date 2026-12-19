@@ -7,9 +7,9 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00.mp3",
+"f": "audio/b1/00-v2.mp3",
 "t": "Opening and introduction",
-"d": 438
+"d": 436
 },
 {
 "f": "audio/b1/01.mp3",
@@ -66,9 +66,9 @@ const BOOKS=[
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b2/00.mp3",
+"f": "audio/b2/00-v2.mp3",
 "t": "Opening and introduction",
-"d": 313
+"d": 312
 },
 {
 "f": "audio/b2/01.mp3",
@@ -125,9 +125,9 @@ const BOOKS=[
 "about": "365 short readings, one for every day of the year, in twelve monthly themes. Each month is split into two parts, so you can find your day quickly.",
 "ch": [
 {
-"f": "audio/b3/00.mp3",
+"f": "audio/b3/00-v2.mp3",
 "t": "Opening and how to use this book",
-"d": 401
+"d": 400
 },
 {
 "f": "audio/b3/01.mp3",
