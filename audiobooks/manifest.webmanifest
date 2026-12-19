@@ -1,0 +1,16 @@
+{
+  "name": "Lighthouse Audiobooks",
+  "short_name": "Lighthouse",
+  "description": "Free audiobooks of The Lighthouse Recovery Series by Brian Faul, Recovery Coach.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0e1e",
+  "theme_color": "#0a0e1e",
+  "icons": [
+    { "src": "img/icon192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "img/icon512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

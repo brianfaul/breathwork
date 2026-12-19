@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lighthouse Audiobooks</title>
+<meta name="description" content="Free audiobooks of The Lighthouse Recovery Series by Brian Faul, Recovery Coach.">
+<meta name="theme-color" content="#0a0e1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Lighthouse Audiobooks">
+<meta property="og:description" content="Free audiobooks of The Lighthouse Recovery Series by Brian Faul, Recovery Coach.">
+<meta property="og:image" content="img/icon512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn" id="backBtn" aria-label="Back to all books" hidden>
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="brand">
+    <div class="kicker">The Lighthouse Recovery Series</div>
+    <h1 id="topTitle">Audiobooks</h1>
+  </div>
+  <button class="help-btn" id="helpBtn">Need help?</button>
+</header>
+
+<main id="home" class="view">
+  <p class="intro">Free audiobooks by Brian Faul, Recovery Coach. Tap a book to listen. Your place is saved, so you can stop any time and carry on later.</p>
+  <div id="continueBox"></div>
+  <div id="library" class="library"></div>
+  <div class="install" id="installBox" hidden>
+    <button class="primary" id="installBtn">Add to home screen</button>
+  </div>
+  <p class="install-tip" id="installTip">To keep this app on your phone: open the browser menu (⋮) and tap <b>Add to home screen</b> or <b>Install app</b>.</p>
+  <div class="foot">
+    <button class="link" id="shareBtn">Share this app</button>
+    <p>Read by a computer voice. Free to share, not for sale.<br>© 2027 Brian Faul. Cover designed in Canva.</p>
+  </div>
+</main>
+
+<main id="book" class="view" hidden>
+  <section class="hero">
+    <img id="bCover" alt="">
+    <div>
+      <h2 id="bTitle"></h2>
+      <p class="sub" id="bSub"></p>
+      <p class="meta" id="bMeta"></p>
+    </div>
+  </section>
+  <button class="primary wide" id="bPlay">Play</button>
+  <p class="about" id="bAbout"></p>
+  <div class="offline" id="offlineBox">
+    <button class="secondary" id="dlBtn">Save to phone</button>
+    <span id="dlNote">Listen later without using data.</span>
+  </div>
+  <h3>Chapters</h3>
+  <ol class="chapters" id="chList"></ol>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="bar" id="mini">
+    <img id="pCover" alt="">
+    <div class="ptext">
+      <div class="pch" id="pCh"></div>
+      <div class="pbk" id="pBk"></div>
+    </div>
+    <button class="icon-btn big" id="pPlayMini" aria-label="Play or pause"></button>
+  </div>
+  <div class="full">
+    <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Position in chapter">
+    <div class="times"><span id="tNow">0:00</span><span id="tLeft">0:00</span></div>
+    <div class="controls">
+      <button class="icon-btn" id="prevBtn" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+      <button class="icon-btn skip" id="backSkip" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span>15</span></button>
+      <button class="icon-btn play" id="pPlay" aria-label="Play or pause"></button>
+      <button class="icon-btn skip" id="fwdSkip" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg><span>30</span></button>
+      <button class="icon-btn" id="nextBtn" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+    </div>
+    <div class="extras">
+      <button class="chip" id="speedBtn">Speed 1×</button>
+      <button class="chip" id="sleepBtn">Sleep timer: off</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="helpSheet" hidden>
+  <div class="sheet-card" role="dialog" aria-labelledby="helpH">
+    <h2 id="helpH">Need help now?</h2>
+    <p>If you are in danger or someone is hurt, call <a href="tel:112">112</a> from any phone.</p>
+    <ul class="numbers">
+      <li><span>Substance Abuse Helpline (free)</span><a href="tel:0800121314">0800 12 13 14</a><small>or SMS 32312</small></li>
+      <li><span>Suicide Crisis Line (free)</span><a href="tel:0800567567">0800 567 567</a></li>
+      <li><span>Ambulance</span><a href="tel:10177">10177</a></li>
+      <li><span>Police</span><a href="tel:10111">10111</a></li>
+      <li><span>GBV Command Centre (free)</span><a href="tel:0800428428">0800 428 428</a></li>
+      <li><span>Childline (free)</span><a href="tel:116">116</a></li>
+      <li><span>Alcoholics Anonymous SA</span><a href="tel:0861435722">0861 435 722</a></li>
+      <li><span>Narcotics Anonymous SA</span><a href="tel:0861006962">0861 00 6962</a></li>
+      <li><span>Al-Anon (families)</span><a href="tel:0861252666">0861 252 666</a></li>
+      <li><span>Nar-Anon (families)</span><a href="tel:0881296791">088 129 6791</a></li>
+    </ul>
+    <p class="small">Numbers last checked December 2026. If a number has changed, ask your clinic or doctor.</p>
+    <p class="small"><a href="../">Open Brian's Breathwork App</a></p>
+    <button class="primary wide" id="helpClose">Close</button>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="books.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
