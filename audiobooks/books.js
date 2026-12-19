@@ -91,12 +91,12 @@ const BOOKS=[
 "d": 765
 },
 {
-"f": "audio/b2/05.mp3",
+"f": "audio/b2/05-v2.mp3",
 "t": "Chapter 5, Rebuilding trust",
 "d": 662
 },
 {
-"f": "audio/b2/06.mp3",
+"f": "audio/b2/06-v2.mp3",
 "t": "Chapter 6, Cravings, slips and relapse: how to respond",
 "d": 693
 },
@@ -125,27 +125,27 @@ const BOOKS=[
 "about": "365 short readings, one for every day of the year, in twelve monthly themes. Each month is split into two parts, so you can find your day quickly.",
 "ch": [
 {
-"f": "audio/b3/00-v2.mp3",
+"f": "audio/b3/00-v3.mp3",
 "t": "Opening and how to use this book",
 "d": 400
 },
 {
-"f": "audio/b3/01.mp3",
+"f": "audio/b3/01-v2.mp3",
 "t": "Month 1, Just for today, Days 1 to 16",
 "d": 748
 },
 {
-"f": "audio/b3/02.mp3",
+"f": "audio/b3/02-v2.mp3",
 "t": "Month 1, Just for today, Days 17 to 31",
 "d": 494
 },
 {
-"f": "audio/b3/03.mp3",
+"f": "audio/b3/03-v2.mp3",
 "t": "Month 2, Riding cravings, Days 32 to 46",
 "d": 641
 },
 {
-"f": "audio/b3/04.mp3",
+"f": "audio/b3/04-v2.mp3",
 "t": "Month 2, Riding cravings, Days 47 to 61",
 "d": 497
 },
@@ -200,7 +200,7 @@ const BOOKS=[
 "d": 465
 },
 {
-"f": "audio/b3/15.mp3",
+"f": "audio/b3/15-v2.mp3",
 "t": "Month 8, Gratitude and hope, Days 212 to 226",
 "d": 524
 },
