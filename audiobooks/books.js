@@ -7,22 +7,22 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00-v2.mp3",
+"f": "audio/b1/00-v3.mp3",
 "t": "Opening and introduction",
-"d": 436
+"d": 438
 },
 {
-"f": "audio/b1/01.mp3",
+"f": "audio/b1/01-v2.mp3",
 "t": "Chapter 1, Getting through today",
 "d": 1049
 },
 {
-"f": "audio/b1/02.mp3",
+"f": "audio/b1/02-v2.mp3",
 "t": "Chapter 2, Cravings and hard moments",
 "d": 1216
 },
 {
-"f": "audio/b1/03.mp3",
+"f": "audio/b1/03-v2.mp3",
 "t": "Chapter 3, Stability",
 "d": 999
 },
@@ -32,12 +32,12 @@ const BOOKS=[
 "d": 723
 },
 {
-"f": "audio/b1/05.mp3",
+"f": "audio/b1/05-v2.mp3",
 "t": "Chapter 5, Shame and slips",
 "d": 788
 },
 {
-"f": "audio/b1/06.mp3",
+"f": "audio/b1/06-v2.mp3",
 "t": "Chapter 6, Meaning and faith",
 "d": 675
 },
@@ -66,7 +66,7 @@ const BOOKS=[
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b2/00-v2.mp3",
+"f": "audio/b2/00-v3.mp3",
 "t": "Opening and introduction",
 "d": 312
 },
@@ -76,12 +76,12 @@ const BOOKS=[
 "d": 867
 },
 {
-"f": "audio/b2/02.mp3",
+"f": "audio/b2/02-v2.mp3",
 "t": "Chapter 2, Looking after yourself",
 "d": 815
 },
 {
-"f": "audio/b2/03.mp3",
+"f": "audio/b2/03-v2.mp3",
 "t": "Chapter 3, Talking and listening",
 "d": 754
 },
