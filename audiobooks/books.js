@@ -9,7 +9,7 @@ const BOOKS=[
 {
 "f": "audio/b1/00.mp3",
 "t": "Opening and introduction",
-"d": 440
+"d": 438
 },
 {
 "f": "audio/b1/01.mp3",
