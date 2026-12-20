@@ -24,6 +24,9 @@ h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.6re
 
 .view { max-width: 720px; margin: 0 auto; padding: 6px 18px 20px; }
 .intro { color: var(--dim); margin: 6px 0 18px; }
+.welcome { margin: 6px 0 10px; line-height: 1.5; }
+.welcome p { margin: 0 0 10px; }
+.welcome b { color: var(--gold, #e8c97a); }
 
 .library { display: grid; gap: 14px; }
 .bk { display: flex; gap: 14px; align-items: center; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; width: 100%; }
