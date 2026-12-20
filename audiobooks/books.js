@@ -12,44 +12,44 @@ const BOOKS=[
 "d": 492
 },
 {
-"f": "audio/b1/01-v9.mp3",
+"f": "audio/b1/01-v10.mp3",
 "t": "Chapter 1, Getting through today",
-"d": 1157
+"d": 1153
 },
 {
-"f": "audio/b1/02-v8.mp3",
+"f": "audio/b1/02-v9.mp3",
 "t": "Chapter 2, Cravings and hard moments",
-"d": 1345
+"d": 1342
 },
 {
-"f": "audio/b1/03-v5.mp3",
+"f": "audio/b1/03-v6.mp3",
 "t": "Chapter 3, Stability",
-"d": 1089
+"d": 1085
 },
 {
-"f": "audio/b1/04-v5.mp3",
+"f": "audio/b1/04-v6.mp3",
 "t": "Chapter 4, People",
-"d": 808
+"d": 804
 },
 {
-"f": "audio/b1/05-v6.mp3",
+"f": "audio/b1/05-v7.mp3",
 "t": "Chapter 5, Shame and slips",
-"d": 876
+"d": 873
 },
 {
-"f": "audio/b1/06-v4.mp3",
+"f": "audio/b1/06-v5.mp3",
 "t": "Chapter 6, Meaning and faith",
-"d": 737
+"d": 734
 },
 {
-"f": "audio/b1/07-v3.mp3",
+"f": "audio/b1/07-v4.mp3",
 "t": "Chapter 7, Staying well long term",
-"d": 813
+"d": 809
 },
 {
-"f": "audio/b1/08-v4.mp3",
+"f": "audio/b1/08-v5.mp3",
 "t": "Chapter 8, Your plan",
-"d": 410
+"d": 406
 },
 {
 "f": "audio/b1/09-v8.mp3",
@@ -71,44 +71,44 @@ const BOOKS=[
 "d": 392
 },
 {
-"f": "audio/b2/01-v5.mp3",
+"f": "audio/b2/01-v6.mp3",
 "t": "Chapter 1, When someone you love stops using",
-"d": 971
+"d": 968
 },
 {
-"f": "audio/b2/02-v7.mp3",
+"f": "audio/b2/02-v8.mp3",
 "t": "Chapter 2, Looking after yourself",
-"d": 885
+"d": 881
 },
 {
-"f": "audio/b2/03-v6.mp3",
+"f": "audio/b2/03-v7.mp3",
 "t": "Chapter 3, Talking and listening",
-"d": 849
+"d": 846
 },
 {
-"f": "audio/b2/04-v3.mp3",
+"f": "audio/b2/04-v4.mp3",
 "t": "Chapter 4, Home, money and limits",
-"d": 852
+"d": 848
 },
 {
-"f": "audio/b2/05-v4.mp3",
+"f": "audio/b2/05-v5.mp3",
 "t": "Chapter 5, Rebuilding trust",
-"d": 741
+"d": 737
 },
 {
-"f": "audio/b2/06-v4.mp3",
+"f": "audio/b2/06-v5.mp3",
 "t": "Chapter 6, Cravings, slips and relapse: how to respond",
-"d": 768
+"d": 765
 },
 {
-"f": "audio/b2/07-v5.mp3",
+"f": "audio/b2/07-v6.mp3",
 "t": "Chapter 7, Children and the wider family",
-"d": 871
+"d": 868
 },
 {
-"f": "audio/b2/08-v3.mp3",
+"f": "audio/b2/08-v4.mp3",
 "t": "Chapter 8, Your family plan",
-"d": 417
+"d": 413
 },
 {
 "f": "audio/b2/09-v7.mp3",
