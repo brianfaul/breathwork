@@ -7,54 +7,54 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00-v5.mp3",
+"f": "audio/b1/00-v6.mp3",
 "t": "Opening and introduction",
-"d": 438
+"d": 435
 },
 {
-"f": "audio/b1/01-v7.mp3",
+"f": "audio/b1/01-v8.mp3",
 "t": "Chapter 1, Getting through today",
-"d": 1051
+"d": 1026
 },
 {
-"f": "audio/b1/02-v5.mp3",
+"f": "audio/b1/02-v6.mp3",
 "t": "Chapter 2, Cravings and hard moments",
-"d": 1200
+"d": 1194
 },
 {
-"f": "audio/b1/03-v3.mp3",
+"f": "audio/b1/03-v4.mp3",
 "t": "Chapter 3, Stability",
-"d": 999
+"d": 965
 },
 {
-"f": "audio/b1/04-v3.mp3",
+"f": "audio/b1/04-v4.mp3",
 "t": "Chapter 4, People",
-"d": 723
+"d": 714
 },
 {
-"f": "audio/b1/05-v4.mp3",
+"f": "audio/b1/05-v5.mp3",
 "t": "Chapter 5, Shame and slips",
-"d": 788
+"d": 776
 },
 {
-"f": "audio/b1/06-v2.mp3",
+"f": "audio/b1/06-v3.mp3",
 "t": "Chapter 6, Meaning and faith",
-"d": 675
+"d": 654
 },
 {
-"f": "audio/b1/07.mp3",
+"f": "audio/b1/07-v2.mp3",
 "t": "Chapter 7, Staying well long term",
-"d": 735
+"d": 721
 },
 {
-"f": "audio/b1/08-v2.mp3",
+"f": "audio/b1/08-v3.mp3",
 "t": "Chapter 8, Your plan",
-"d": 365
+"d": 364
 },
 {
-"f": "audio/b1/09-v6.mp3",
+"f": "audio/b1/09-v7.mp3",
 "t": "Where to get help and South African words",
-"d": 229
+"d": 228
 }
 ]
 },
@@ -66,54 +66,54 @@ const BOOKS=[
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b2/00-v3.mp3",
+"f": "audio/b2/00-v4.mp3",
 "t": "Opening and introduction",
-"d": 312
+"d": 311
 },
 {
-"f": "audio/b2/01-v3.mp3",
+"f": "audio/b2/01-v4.mp3",
 "t": "Chapter 1, When someone you love stops using",
-"d": 868
+"d": 862
 },
 {
-"f": "audio/b2/02-v5.mp3",
+"f": "audio/b2/02-v6.mp3",
 "t": "Chapter 2, Looking after yourself",
-"d": 820
+"d": 782
 },
 {
-"f": "audio/b2/03-v4.mp3",
+"f": "audio/b2/03-v5.mp3",
 "t": "Chapter 3, Talking and listening",
-"d": 759
+"d": 748
 },
 {
-"f": "audio/b2/04.mp3",
+"f": "audio/b2/04-v2.mp3",
 "t": "Chapter 4, Home, money and limits",
-"d": 765
+"d": 753
 },
 {
-"f": "audio/b2/05-v2.mp3",
+"f": "audio/b2/05-v3.mp3",
 "t": "Chapter 5, Rebuilding trust",
-"d": 662
+"d": 655
 },
 {
-"f": "audio/b2/06-v2.mp3",
+"f": "audio/b2/06-v3.mp3",
 "t": "Chapter 6, Cravings, slips and relapse: how to respond",
-"d": 693
+"d": 678
 },
 {
-"f": "audio/b2/07-v3.mp3",
+"f": "audio/b2/07-v4.mp3",
 "t": "Chapter 7, Children and the wider family",
-"d": 777
+"d": 772
 },
 {
-"f": "audio/b2/08.mp3",
+"f": "audio/b2/08-v2.mp3",
 "t": "Chapter 8, Your family plan",
-"d": 372
+"d": 370
 },
 {
-"f": "audio/b2/09-v5.mp3",
+"f": "audio/b2/09-v6.mp3",
 "t": "Where to get help and South African words",
-"d": 204
+"d": 203
 }
 ]
 },
@@ -125,14 +125,14 @@ const BOOKS=[
 "about": "365 short readings, one for every day of the year, in twelve monthly themes. Each month is split into two parts, so you can find your day quickly.",
 "ch": [
 {
-"f": "audio/b3/00-v4.mp3",
+"f": "audio/b3/00-v5.mp3",
 "t": "Opening and how to use this book",
-"d": 400
+"d": 398
 },
 {
-"f": "audio/b3/01-v3.mp3",
+"f": "audio/b3/01-v4.mp3",
 "t": "Month 1, Just for today, Days 1 to 16",
-"d": 757
+"d": 758
 },
 {
 "f": "audio/b3/02-v2.mp3",
@@ -140,14 +140,14 @@ const BOOKS=[
 "d": 494
 },
 {
-"f": "audio/b3/03-v4.mp3",
+"f": "audio/b3/03-v5.mp3",
 "t": "Month 2, Riding cravings, Days 32 to 46",
-"d": 651
+"d": 648
 },
 {
-"f": "audio/b3/04-v2.mp3",
+"f": "audio/b3/04-v3.mp3",
 "t": "Month 2, Riding cravings, Days 47 to 61",
-"d": 497
+"d": 495
 },
 {
 "f": "audio/b3/05-v5.mp3",
@@ -170,12 +170,12 @@ const BOOKS=[
 "d": 418
 },
 {
-"f": "audio/b3/09-v2.mp3",
+"f": "audio/b3/09-v3.mp3",
 "t": "Month 5, People, Days 121 to 136",
-"d": 717
+"d": 718
 },
 {
-"f": "audio/b3/10.mp3",
+"f": "audio/b3/10-v2.mp3",
 "t": "Month 5, People, Days 137 to 151",
 "d": 550
 },
@@ -245,9 +245,9 @@ const BOOKS=[
 "d": 729
 },
 {
-"f": "audio/b3/24-v2.mp3",
+"f": "audio/b3/24-v3.mp3",
 "t": "Month 12, Staying well for life, Days 349 to 365",
-"d": 487
+"d": 485
 },
 {
 "f": "audio/b3/25-v5.mp3",
