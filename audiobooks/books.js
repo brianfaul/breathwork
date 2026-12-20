@@ -71,9 +71,9 @@ const BOOKS=[
 "d": 312
 },
 {
-"f": "audio/b2/01-v2.mp3",
+"f": "audio/b2/01-v3.mp3",
 "t": "Chapter 1, When someone you love stops using",
-"d": 867
+"d": 868
 },
 {
 "f": "audio/b2/02-v5.mp3",
@@ -185,9 +185,9 @@ const BOOKS=[
 "d": 601
 },
 {
-"f": "audio/b3/12.mp3",
+"f": "audio/b3/12-v2.mp3",
 "t": "Month 6, Feelings, Days 167 to 180",
-"d": 426
+"d": 430
 },
 {
 "f": "audio/b3/13.mp3",
