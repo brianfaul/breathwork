@@ -47,9 +47,9 @@ const BOOKS=[
 "d": 735
 },
 {
-"f": "audio/b1/08.mp3",
+"f": "audio/b1/08-v2.mp3",
 "t": "Chapter 8, Your plan",
-"d": 332
+"d": 365
 },
 {
 "f": "audio/b1/09-v6.mp3",
@@ -130,9 +130,9 @@ const BOOKS=[
 "d": 400
 },
 {
-"f": "audio/b3/01-v2.mp3",
+"f": "audio/b3/01-v3.mp3",
 "t": "Month 1, Just for today, Days 1 to 16",
-"d": 748
+"d": 757
 },
 {
 "f": "audio/b3/02-v2.mp3",
@@ -140,9 +140,9 @@ const BOOKS=[
 "d": 494
 },
 {
-"f": "audio/b3/03-v3.mp3",
+"f": "audio/b3/03-v4.mp3",
 "t": "Month 2, Riding cravings, Days 32 to 46",
-"d": 640
+"d": 651
 },
 {
 "f": "audio/b3/04-v2.mp3",
@@ -150,9 +150,9 @@ const BOOKS=[
 "d": 497
 },
 {
-"f": "audio/b3/05-v3.mp3",
+"f": "audio/b3/05-v4.mp3",
 "t": "Month 3, A steady life, Days 62 to 76",
-"d": 645
+"d": 654
 },
 {
 "f": "audio/b3/06-v3.mp3",
@@ -160,9 +160,9 @@ const BOOKS=[
 "d": 470
 },
 {
-"f": "audio/b3/07.mp3",
+"f": "audio/b3/07-v2.mp3",
 "t": "Month 4, Honesty, Days 92 to 106",
-"d": 540
+"d": 550
 },
 {
 "f": "audio/b3/08.mp3",
@@ -170,9 +170,9 @@ const BOOKS=[
 "d": 418
 },
 {
-"f": "audio/b3/09.mp3",
+"f": "audio/b3/09-v2.mp3",
 "t": "Month 5, People, Days 121 to 136",
-"d": 708
+"d": 717
 },
 {
 "f": "audio/b3/10.mp3",
@@ -180,9 +180,9 @@ const BOOKS=[
 "d": 550
 },
 {
-"f": "audio/b3/11.mp3",
+"f": "audio/b3/11-v2.mp3",
 "t": "Month 6, Feelings, Days 152 to 166",
-"d": 601
+"d": 611
 },
 {
 "f": "audio/b3/12-v2.mp3",
@@ -190,9 +190,9 @@ const BOOKS=[
 "d": 430
 },
 {
-"f": "audio/b3/13.mp3",
+"f": "audio/b3/13-v2.mp3",
 "t": "Month 7, Shame, slips and starting again, Days 181 to 196",
-"d": 731
+"d": 741
 },
 {
 "f": "audio/b3/14-v2.mp3",
@@ -200,9 +200,9 @@ const BOOKS=[
 "d": 465
 },
 {
-"f": "audio/b3/15-v2.mp3",
+"f": "audio/b3/15-v3.mp3",
 "t": "Month 8, Gratitude and hope, Days 212 to 226",
-"d": 524
+"d": 534
 },
 {
 "f": "audio/b3/16-v2.mp3",
@@ -210,9 +210,9 @@ const BOOKS=[
 "d": 435
 },
 {
-"f": "audio/b3/17.mp3",
+"f": "audio/b3/17-v2.mp3",
 "t": "Month 9, Meaning and a Higher Power, Days 242 to 256",
-"d": 582
+"d": 591
 },
 {
 "f": "audio/b3/18-v2.mp3",
@@ -220,9 +220,9 @@ const BOOKS=[
 "d": 466
 },
 {
-"f": "audio/b3/19.mp3",
+"f": "audio/b3/19-v2.mp3",
 "t": "Month 10, Giving back, Days 271 to 286",
-"d": 544
+"d": 554
 },
 {
 "f": "audio/b3/20.mp3",
@@ -230,9 +230,9 @@ const BOOKS=[
 "d": 409
 },
 {
-"f": "audio/b3/21-v3.mp3",
+"f": "audio/b3/21-v4.mp3",
 "t": "Month 11, Hard days and holidays, Days 302 to 316",
-"d": 609
+"d": 619
 },
 {
 "f": "audio/b3/22-v3.mp3",
@@ -240,9 +240,9 @@ const BOOKS=[
 "d": 436
 },
 {
-"f": "audio/b3/23.mp3",
+"f": "audio/b3/23-v2.mp3",
 "t": "Month 12, Staying well for life, Days 331 to 348",
-"d": 718
+"d": 729
 },
 {
 "f": "audio/b3/24-v2.mp3",
