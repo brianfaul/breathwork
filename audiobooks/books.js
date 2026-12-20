@@ -12,9 +12,9 @@ const BOOKS=[
 "d": 438
 },
 {
-"f": "audio/b1/01-v2.mp3",
+"f": "audio/b1/01-v3.mp3",
 "t": "Chapter 1, Getting through today",
-"d": 1049
+"d": 1048
 },
 {
 "f": "audio/b1/02-v2.mp3",
@@ -27,7 +27,7 @@ const BOOKS=[
 "d": 999
 },
 {
-"f": "audio/b1/04.mp3",
+"f": "audio/b1/04-v2.mp3",
 "t": "Chapter 4, People",
 "d": 723
 },
@@ -52,7 +52,7 @@ const BOOKS=[
 "d": 332
 },
 {
-"f": "audio/b1/09.mp3",
+"f": "audio/b1/09-v2.mp3",
 "t": "Where to get help and South African words",
 "d": 218
 }
@@ -71,7 +71,7 @@ const BOOKS=[
 "d": 312
 },
 {
-"f": "audio/b2/01.mp3",
+"f": "audio/b2/01-v2.mp3",
 "t": "Chapter 1, When someone you love stops using",
 "d": 867
 },
@@ -81,7 +81,7 @@ const BOOKS=[
 "d": 815
 },
 {
-"f": "audio/b2/03-v2.mp3",
+"f": "audio/b2/03-v3.mp3",
 "t": "Chapter 3, Talking and listening",
 "d": 754
 },
@@ -101,7 +101,7 @@ const BOOKS=[
 "d": 693
 },
 {
-"f": "audio/b2/07.mp3",
+"f": "audio/b2/07-v2.mp3",
 "t": "Chapter 7, Children and the wider family",
 "d": 778
 },
@@ -111,7 +111,7 @@ const BOOKS=[
 "d": 372
 },
 {
-"f": "audio/b2/09.mp3",
+"f": "audio/b2/09-v2.mp3",
 "t": "Where to get help and South African words",
 "d": 194
 }
@@ -125,7 +125,7 @@ const BOOKS=[
 "about": "365 short readings, one for every day of the year, in twelve monthly themes. Each month is split into two parts, so you can find your day quickly.",
 "ch": [
 {
-"f": "audio/b3/00-v3.mp3",
+"f": "audio/b3/00-v4.mp3",
 "t": "Opening and how to use this book",
 "d": 400
 },
@@ -140,9 +140,9 @@ const BOOKS=[
 "d": 494
 },
 {
-"f": "audio/b3/03-v2.mp3",
+"f": "audio/b3/03-v3.mp3",
 "t": "Month 2, Riding cravings, Days 32 to 46",
-"d": 641
+"d": 640
 },
 {
 "f": "audio/b3/04-v2.mp3",
@@ -230,14 +230,14 @@ const BOOKS=[
 "d": 409
 },
 {
-"f": "audio/b3/21-v2.mp3",
+"f": "audio/b3/21-v3.mp3",
 "t": "Month 11, Hard days and holidays, Days 302 to 316",
 "d": 609
 },
 {
-"f": "audio/b3/22-v2.mp3",
+"f": "audio/b3/22-v3.mp3",
 "t": "Month 11, Hard days and holidays, Days 317 to 330",
-"d": 437
+"d": 436
 },
 {
 "f": "audio/b3/23.mp3",
@@ -250,7 +250,7 @@ const BOOKS=[
 "d": 487
 },
 {
-"f": "audio/b3/25.mp3",
+"f": "audio/b3/25-v2.mp3",
 "t": "Where to get help and South African words",
 "d": 225
 }
