@@ -52,9 +52,9 @@ const BOOKS=[
 "d": 332
 },
 {
-"f": "audio/b1/09-v5.mp3",
+"f": "audio/b1/09-v6.mp3",
 "t": "Where to get help and South African words",
-"d": 230
+"d": 229
 }
 ]
 },
@@ -76,9 +76,9 @@ const BOOKS=[
 "d": 867
 },
 {
-"f": "audio/b2/02-v4.mp3",
+"f": "audio/b2/02-v5.mp3",
 "t": "Chapter 2, Looking after yourself",
-"d": 821
+"d": 820
 },
 {
 "f": "audio/b2/03-v3.mp3",
@@ -111,9 +111,9 @@ const BOOKS=[
 "d": 372
 },
 {
-"f": "audio/b2/09-v4.mp3",
+"f": "audio/b2/09-v5.mp3",
 "t": "Where to get help and South African words",
-"d": 205
+"d": 204
 }
 ]
 },
@@ -250,9 +250,9 @@ const BOOKS=[
 "d": 487
 },
 {
-"f": "audio/b3/25-v4.mp3",
+"f": "audio/b3/25-v5.mp3",
 "t": "Where to get help and South African words",
-"d": 236
+"d": 235
 }
 ]
 }
