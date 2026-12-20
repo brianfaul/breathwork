@@ -369,6 +369,37 @@
     });
   }
 
+  /* ---------- New recordings: reload so the phone gets them ---------- */
+  // The page can stay open in the background for days. When the chapter list (books.js)
+  // changes, reload once while nothing is playing, and clear old saved files.
+  let updatePending = false;
+  async function checkForNewAudio() {
+    if (updatePending) { if (audio.paused && !audio.ended) { savePos(true); location.reload(); } return; }
+    try {
+      const r = await fetch('books.js?check=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const txt = await r.text();
+      const files = [...txt.matchAll(/"f":\s*"([^"]+)"/g)].map((m) => m[1]);
+      const now = JSON.stringify(BOOKS.map((b) => b.ch.map((c) => c.f)).flat());
+      if (files.length && JSON.stringify(files) !== now) {
+        updatePending = true;
+        if (audio.paused && !audio.ended) { savePos(true); location.reload(); }
+      }
+    } catch (e) {}
+  }
+  async function dropOldSaved() {
+    if (!('caches' in window)) return;
+    try {
+      const keep = new Set(BOOKS.flatMap((b) => b.ch.map((c) => new URL(c.f, location.href).href)));
+      const cache = await caches.open(AUDIO_CACHE);
+      for (const req of await cache.keys()) if (!keep.has(req.url.split('#')[0])) await cache.delete(req);
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForNewAudio(); });
+  audio.addEventListener('pause', () => { if (updatePending) checkForNewAudio(); });
+  setInterval(checkForNewAudio, 10 * 60 * 1000);
+  dropOldSaved();
+
   /* ---------- Start ---------- */
   showSpeed(); setSleep(0);
   if (state.last && byId(state.last)) {
