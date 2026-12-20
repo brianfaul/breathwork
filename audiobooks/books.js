@@ -7,32 +7,32 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00-v4.mp3",
+"f": "audio/b1/00-v5.mp3",
 "t": "Opening and introduction",
 "d": 438
 },
 {
-"f": "audio/b1/01-v5.mp3",
+"f": "audio/b1/01-v6.mp3",
 "t": "Chapter 1, Getting through today",
 "d": 1048
 },
 {
-"f": "audio/b1/02-v2.mp3",
+"f": "audio/b1/02-v3.mp3",
 "t": "Chapter 2, Cravings and hard moments",
 "d": 1216
 },
 {
-"f": "audio/b1/03-v2.mp3",
+"f": "audio/b1/03-v3.mp3",
 "t": "Chapter 3, Stability",
 "d": 999
 },
 {
-"f": "audio/b1/04-v2.mp3",
+"f": "audio/b1/04-v3.mp3",
 "t": "Chapter 4, People",
 "d": 723
 },
 {
-"f": "audio/b1/05-v3.mp3",
+"f": "audio/b1/05-v4.mp3",
 "t": "Chapter 5, Shame and slips",
 "d": 788
 },
@@ -52,7 +52,7 @@ const BOOKS=[
 "d": 332
 },
 {
-"f": "audio/b1/09-v3.mp3",
+"f": "audio/b1/09-v4.mp3",
 "t": "Where to get help and South African words",
 "d": 218
 }
@@ -76,7 +76,7 @@ const BOOKS=[
 "d": 867
 },
 {
-"f": "audio/b2/02-v2.mp3",
+"f": "audio/b2/02-v3.mp3",
 "t": "Chapter 2, Looking after yourself",
 "d": 815
 },
@@ -101,9 +101,9 @@ const BOOKS=[
 "d": 693
 },
 {
-"f": "audio/b2/07-v2.mp3",
+"f": "audio/b2/07-v3.mp3",
 "t": "Chapter 7, Children and the wider family",
-"d": 778
+"d": 777
 },
 {
 "f": "audio/b2/08.mp3",
@@ -111,9 +111,9 @@ const BOOKS=[
 "d": 372
 },
 {
-"f": "audio/b2/09-v2.mp3",
+"f": "audio/b2/09-v3.mp3",
 "t": "Where to get help and South African words",
-"d": 194
+"d": 193
 }
 ]
 },
@@ -150,12 +150,12 @@ const BOOKS=[
 "d": 497
 },
 {
-"f": "audio/b3/05-v2.mp3",
+"f": "audio/b3/05-v3.mp3",
 "t": "Month 3, A steady life, Days 62 to 76",
 "d": 645
 },
 {
-"f": "audio/b3/06-v2.mp3",
+"f": "audio/b3/06-v3.mp3",
 "t": "Month 3, A steady life, Days 77 to 91",
 "d": 470
 },
@@ -215,7 +215,7 @@ const BOOKS=[
 "d": 582
 },
 {
-"f": "audio/b3/18.mp3",
+"f": "audio/b3/18-v2.mp3",
 "t": "Month 9, Meaning and a Higher Power, Days 257 to 270",
 "d": 466
 },
@@ -250,9 +250,9 @@ const BOOKS=[
 "d": 487
 },
 {
-"f": "audio/b3/25-v2.mp3",
+"f": "audio/b3/25-v3.mp3",
 "t": "Where to get help and South African words",
-"d": 225
+"d": 224
 }
 ]
 }
