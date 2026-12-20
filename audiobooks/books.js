@@ -7,12 +7,12 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00-v3.mp3",
+"f": "audio/b1/00-v4.mp3",
 "t": "Opening and introduction",
 "d": 438
 },
 {
-"f": "audio/b1/01-v3.mp3",
+"f": "audio/b1/01-v4.mp3",
 "t": "Chapter 1, Getting through today",
 "d": 1048
 },
@@ -32,7 +32,7 @@ const BOOKS=[
 "d": 723
 },
 {
-"f": "audio/b1/05-v2.mp3",
+"f": "audio/b1/05-v3.mp3",
 "t": "Chapter 5, Shame and slips",
 "d": 788
 },
