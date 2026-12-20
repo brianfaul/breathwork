@@ -17,9 +17,9 @@ const BOOKS=[
 "d": 1026
 },
 {
-"f": "audio/b1/02-v6.mp3",
+"f": "audio/b1/02-v7.mp3",
 "t": "Chapter 2, Cravings and hard moments",
-"d": 1194
+"d": 1195
 },
 {
 "f": "audio/b1/03-v4.mp3",
