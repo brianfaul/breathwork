@@ -47,6 +47,7 @@
     document.body.classList.add('on-home');
     $('topTitle').textContent = 'Audiobooks';
     document.title = 'Lighthouse Audiobooks';
+    refreshAll();
     const cb = $('continueBox'); cb.innerHTML = '';
     if (state.last && byId(state.last)) {
       const b = byId(state.last), st = bs(b.id), c = b.ch[st.ch];
@@ -329,6 +330,57 @@
     }
     downloading = false; btn.disabled = false;
     refreshDownload(b);
+  }
+
+  /* ---------- Save all three books in one go ---------- */
+  async function refreshAll() {
+    const btn = $('allBtn'), note = $('allNote');
+    if (!canSave()) {
+      btn.hidden = true;
+      note.textContent = "To save the books for listening without data, open this page in Chrome: tap the menu (⋮ or ⋯) and choose \u201cOpen in Chrome\u201d.";
+      return;
+    }
+    if (downloading) return;
+    btn.hidden = false;
+    let have = 0, all = 0;
+    try { for (const b of BOOKS) { have += await cachedCount(b); all += b.ch.length; } } catch (e) { btn.hidden = true; note.textContent = ''; return; }
+    const mb = Math.round(BOOKS.reduce((s, b) => s + total(b), 0) * 40 / 8 / 1024);
+    if (have === all) {
+      btn.hidden = true;
+      note.textContent = 'All 3 books are saved on this phone. They play without data.';
+    } else {
+      btn.textContent = have ? 'Finish saving all 3 books' : 'Save all 3 books to phone';
+      note.textContent = `About ${mb} MB in all. Best on Wi-Fi. Then all three books play without data.`;
+      btn.onclick = saveAll;
+    }
+  }
+  async function saveAll() {
+    if (downloading) return;
+    downloading = true;
+    const btn = $('allBtn'), note = $('allNote');
+    btn.disabled = true;
+    const parts = BOOKS.flatMap((b) => b.ch.map((c) => new URL(c.f, location.href).href));
+    try {
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      const cache = await caches.open(AUDIO_CACHE);
+      for (let i = 0; i < parts.length; i++) {
+        note.textContent = `Saving part ${i + 1} of ${parts.length}… You can keep listening while it saves.`;
+        if (await cache.match(parts[i])) continue;
+        const res = await fetch(parts[i], { cache: 'no-store' });
+        if (!res.ok || res.status !== 200) throw new Error('bad');
+        await cache.put(parts[i], res);
+      }
+    } catch (e) {
+      const full = e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''));
+      note.textContent = full ? 'Not enough free space on this phone to save all three books. Free up some space, or save one book at a time.'
+        : !navigator.onLine ? 'Saving stopped because the internet dropped. Tap to carry on.'
+        : 'Saving stopped. Tap to carry on. If it keeps stopping, open this page in Chrome.';
+      downloading = false; btn.disabled = false;
+      btn.textContent = 'Carry on saving'; btn.onclick = saveAll;
+      return;
+    }
+    downloading = false; btn.disabled = false;
+    refreshAll();
   }
 
   /* ---------- Help, share, install ---------- */

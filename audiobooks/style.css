@@ -104,3 +104,4 @@ input[type=range] { width: 100%; accent-color: var(--gold); height: 28px; margin
 .on-home .player .full { display: none; }
 body.on-home { padding-bottom: 110px; }
 .breath-link { display: inline-block; margin: 0 0 14px; padding: 11px 20px; border: 1px solid rgba(45,212,191,0.55); border-radius: 999px; color: #8ff0e0; background: rgba(45,212,191,0.08); text-decoration: none; font-size: 0.95rem; }
+.saveall { margin: 14px 0 6px; }
