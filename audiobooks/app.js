@@ -270,11 +270,23 @@
     for (const c of b.ch) if (await cache.match(new URL(c.f, location.href).href)) n++;
     return n;
   }
+  // In-app browsers (QR scanners, WhatsApp, Facebook etc.) often can't store files for offline use
+  function inAppBrowser() { return /; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok/i.test(navigator.userAgent); }
+  function canSave() { return 'caches' in window && 'serviceWorker' in navigator && window.isSecureContext && !inAppBrowser(); }
   async function refreshDownload(b) {
     const btn = $('dlBtn'), note = $('dlNote');
-    if (!('caches' in window) || !('serviceWorker' in navigator)) { $('offlineBox').hidden = true; return; }
+    if (!canSave()) {
+      btn.hidden = true;
+      note.textContent = "Saving to the phone doesn't work in this window. Open this page in Chrome instead: tap the menu (⋮ or ⋯) and choose \u201cOpen in Chrome\u201d or \u201cOpen in browser\u201d. You can still listen here with internet.";
+      return;
+    }
+    btn.hidden = false;
     if (downloading) return;
-    const n = await cachedCount(b);
+    let n;
+    try { n = await cachedCount(b); } catch (e) {
+      btn.hidden = true; note.textContent = "Saving to the phone doesn't work in this browser. Open this page in Chrome to save books for offline listening.";
+      return;
+    }
     const mb = Math.round(total(b) * 40 / 8 / 1024);
     if (n === b.ch.length) {
       btn.textContent = 'Remove from phone';
@@ -307,7 +319,10 @@
         await cache.put(url, res);
       }
     } catch (e) {
-      note.textContent = 'Saving stopped (check your internet). Tap to carry on.';
+      const full = e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''));
+      note.textContent = full ? 'Not enough free space on this phone to save this book. Free up some space, then tap to carry on.'
+        : !navigator.onLine ? 'Saving stopped because the internet dropped. Tap to carry on.'
+        : 'Saving stopped. Tap to carry on. If it keeps stopping, open this page in Chrome.';
       downloading = false; btn.disabled = false;
       btn.textContent = 'Carry on saving'; btn.onclick = () => download(b);
       return;
