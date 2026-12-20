@@ -12,7 +12,7 @@ const BOOKS=[
 "d": 438
 },
 {
-"f": "audio/b1/01-v4.mp3",
+"f": "audio/b1/01-v5.mp3",
 "t": "Chapter 1, Getting through today",
 "d": 1048
 },
@@ -52,7 +52,7 @@ const BOOKS=[
 "d": 332
 },
 {
-"f": "audio/b1/09-v2.mp3",
+"f": "audio/b1/09-v3.mp3",
 "t": "Where to get help and South African words",
 "d": 218
 }
