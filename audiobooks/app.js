@@ -4,7 +4,7 @@
   const audio = $('audio');
   const KEY = 'lh-state-v1';
   const AUDIO_CACHE = 'lh-audio-v1';
-  const SPEEDS = [0.8, 0.9, 1, 1.1, 1.25, 1.5];
+  const SPEEDS = [0.85, 1, 1.2]; // Slow, Medium, Fast
   const SLEEPS = [0, 15, 30, 60, 'ch'];
   const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
   const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -237,15 +237,20 @@
   $('prevBtn').onclick = prevCh;
   $('mini').querySelector('.ptext').onclick = () => { if (cur) openBook(cur.book.id); };
 
-  $('speedBtn').onclick = () => {
-    const i = (SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length;
-    state.speed = SPEEDS[i]; save();
-    audio.playbackRate = audio.defaultPlaybackRate = state.speed;
-    showSpeed();
-  };
+  // Old saved speeds (from the earlier speed button) snap to the nearest of Slow / Medium / Fast
+  if (!SPEEDS.includes(state.speed)) state.speed = SPEEDS.reduce((a, x) => Math.abs(x - state.speed) < Math.abs(a - state.speed) ? x : a, 1);
+  document.querySelectorAll('.speeds button').forEach((btn) => {
+    btn.onclick = () => {
+      state.speed = Number(btn.dataset.speed); save();
+      audio.playbackRate = audio.defaultPlaybackRate = state.speed;
+      showSpeed();
+    };
+  });
   function showSpeed() {
-    $('speedBtn').textContent = `Speed ${state.speed}×`;
-    $('speedBtn').classList.toggle('on', state.speed !== 1);
+    document.querySelectorAll('.speeds button').forEach((btn) => {
+      const on = Number(btn.dataset.speed) === state.speed;
+      btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   function setSleep(i) {

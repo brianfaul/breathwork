@@ -1,5 +1,5 @@
 // Lighthouse Audiobooks service worker
-const SHELL_CACHE = 'lh-shell-v10';
+const SHELL_CACHE = 'lh-shell-v11';
 const AUDIO_CACHE = 'lh-audio-v1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'books.js', 'manifest.webmanifest',
   'img/cover1.jpg', 'img/cover2.jpg', 'img/cover3.jpg', 'img/icon192.png', 'img/icon512.png', 'img/apple-touch-icon.png',
