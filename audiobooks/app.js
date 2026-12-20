@@ -342,6 +342,7 @@
     }
     downloading = false; btn.disabled = false;
     refreshDownload(b);
+    offerHomeScreen();
   }
 
   /* ---------- Save all three books in one go ---------- */
@@ -393,6 +394,7 @@
     }
     downloading = false; btn.disabled = false;
     refreshAll();
+    offerHomeScreen();
   }
 
   /* ---------- Help, share, install ---------- */
@@ -430,6 +432,27 @@
     try { await deferred.userChoice; } catch (e) {}
     deferred = null; $('installBox').hidden = true;
   };
+  // After a book is saved, offer the home-screen shortcut (unless the app is already installed)
+  let installedNow = false;
+  function offerHomeScreen() {
+    if (standalone || installedNow || inAppBrowser()) return;
+    $('homeTip').hidden = true; $('homeYes').hidden = false;
+    $('homeSheet').hidden = false;
+  }
+  $('homeYes').onclick = async () => {
+    if (deferred) {
+      deferred.prompt();
+      try { await deferred.userChoice; } catch (e) {}
+      deferred = null; $('installBox').hidden = true; $('homeSheet').hidden = true;
+    } else {
+      $('homeYes').hidden = true;
+      $('homeTip').innerHTML = installTipText(); $('homeTip').hidden = false;
+      $('homeNo').textContent = 'Done';
+    }
+  };
+  $('homeNo').onclick = () => { $('homeSheet').hidden = true; $('homeNo').textContent = 'Not now'; };
+  $('homeSheet').addEventListener('click', (e) => { if (e.target === $('homeSheet')) $('homeSheet').hidden = true; });
+  window.addEventListener('appinstalled', () => { installedNow = true; $('homeSheet').hidden = true; });
   window.addEventListener('appinstalled', () => { $('installBox').hidden = true; $('installTip').hidden = true; });
 
   if ('serviceWorker' in navigator) {
