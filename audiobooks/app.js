@@ -96,7 +96,7 @@
       const li = document.createElement('li');
       if (st && st.done.includes(i)) li.classList.add('done');
       if (cur && cur.book.id === b.id && cur.idx === i) li.classList.add('now');
-      li.innerHTML = `<button><span class="n">${st && st.done.includes(i) ? '✓' : i + 1}</span><span class="ct">${esc(c.t)}</span><span class="cd">${fmt(c.d)}</span></button>`;
+      li.innerHTML = `<button><span class="n">${st && st.done.includes(i) ? '✓' : chNum(c.t)}</span><span class="ct">${esc(c.t)}</span><span class="cd">${fmt(c.d)}</span></button>`;
       li.querySelector('button').onclick = () => {
         const s = bs(b.id);
         const t = s.ch === i && !s.done.includes(i) ? s.t : 0;
@@ -122,6 +122,8 @@
     load(id, st.ch, true, st.t);
   }
 
+  // Circle shows the chapter or month number Emma says; openings and help pages get none
+  function chNum(t) { const m = /^(?:Chapter|Month) (\d+)/.exec(t); return m ? m[1] : '•'; }
   function load(bookId, idx, autoplay, startAt) {
     const b = byId(bookId); if (!b || !b.ch[idx]) return;
     const c = b.ch[idx];
