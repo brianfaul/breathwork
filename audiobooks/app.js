@@ -151,6 +151,7 @@
 
   function togglePlay() {
     if (!cur) return;
+    if (audio.error) { const st = bs(cur.book.id); load(cur.book.id, cur.idx, true, st.t); return; }
     if (audio.paused) audio.play().catch(() => {}); else audio.pause();
   }
   function skip(sec) {
@@ -210,8 +211,19 @@
     if (cur.idx < b.ch.length - 1) load(b.id, cur.idx + 1, true, 0);
     else { st.ch = 0; st.t = 0; save(); updatePlayIcons(); if (!$('book').hidden) renderBook(b.id); }
   });
-  audio.addEventListener('error', () => {
+  let retried = '';
+  audio.addEventListener('error', async () => {
     if (!cur) return;
+    // If this part is saved on the phone, try once more (it will come from the phone)
+    const c = cur.book.ch[cur.idx], url = new URL(c.f, location.href).href;
+    if (retried !== url && 'caches' in window) {
+      try {
+        if (await (await caches.open(AUDIO_CACHE)).match(url)) {
+          retried = url; const st = bs(cur.book.id);
+          setTimeout(() => load(cur.book.id, cur.idx, played, st.t), 800); return;
+        }
+      } catch (e) {}
+    }
     $('pBk').textContent = navigator.onLine ? 'Could not load this part. Tap play to try again.' : 'No internet. Save the book to your phone to listen offline.';
   });
 
@@ -397,10 +409,20 @@
 
   let deferred = null;
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (standalone) $('installTip').hidden = true;
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMobile = isIOS || /Android|Mobile/i.test(ua);
+  function installTipText() {
+    if (inAppBrowser()) return 'To put this app on your home screen, first open this page in Chrome (or Safari on iPhone): tap the menu (⋮ or ⋯) and choose \u201cOpen in Chrome\u201d or \u201cOpen in browser\u201d.';
+    if (isIOS) return 'To put this app on your home screen: tap the Share button (the square with an arrow) at the bottom of Safari, then tap <b>Add to Home Screen</b>.';
+    if (isMobile) return 'To put this app on your home screen: tap the browser menu (⋮) and choose <b>Add to home screen</b> or <b>Install app</b>.';
+    return 'To keep this app on your computer: click the install icon at the right end of the address bar, or open the browser menu (⋮) and choose <b>Install Lighthouse Audiobooks</b> (in Chrome or Edge).';
+  }
+  if (standalone) { $('installBox').hidden = true; $('installTip').hidden = true; }
+  else { $('installTip').innerHTML = installTipText(); }
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault(); deferred = e;
-    $('installBox').hidden = false; $('installTip').hidden = true;
+    if (!standalone) { $('installBox').hidden = false; $('installTip').hidden = true; }
   });
   $('installBtn').onclick = async () => {
     if (!deferred) return;

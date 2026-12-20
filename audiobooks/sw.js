@@ -1,5 +1,5 @@
 // Lighthouse Audiobooks service worker
-const SHELL_CACHE = 'lh-shell-v8';
+const SHELL_CACHE = 'lh-shell-v9';
 const AUDIO_CACHE = 'lh-audio-v1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'books.js', 'manifest.webmanifest',
   'img/cover1.jpg', 'img/cover2.jpg', 'img/cover3.jpg', 'img/icon192.png', 'img/icon512.png', 'img/apple-touch-icon.png',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.includes('/audiobooks/audio/')) { e.respondWith(audioResponse(req)); return; }
   // App shell: network first (so updates arrive), cache when offline
   e.respondWith(
-    fetch(req, { cache: 'no-cache' }).then((res) => {
+    Promise.race([fetch(req, { cache: 'no-cache' }), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))]).then((res) => {
       if (res && res.status === 200) { const copy = res.clone(); caches.open(SHELL_CACHE).then((c) => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then((r) => r || caches.match('index.html')))
