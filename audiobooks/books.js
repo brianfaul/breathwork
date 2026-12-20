@@ -61,7 +61,7 @@ const BOOKS=[
 {
 "id": 2,
 "title": "A Family Guide to Recovery",
-"sub": "Living alongside someone you love as they recover",
+"sub": "Living alongside someone you love as they recover, one day at a time",
 "cover": "img/cover2.jpg",
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
@@ -150,9 +150,9 @@ const BOOKS=[
 "d": 497
 },
 {
-"f": "audio/b3/05-v4.mp3",
+"f": "audio/b3/05-v5.mp3",
 "t": "Month 3, A steady life, Days 62 to 76",
-"d": 654
+"d": 653
 },
 {
 "f": "audio/b3/06-v3.mp3",
