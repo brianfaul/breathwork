@@ -12,9 +12,9 @@ const BOOKS=[
 "d": 438
 },
 {
-"f": "audio/b1/01-v6.mp3",
+"f": "audio/b1/01-v7.mp3",
 "t": "Chapter 1, Getting through today",
-"d": 1048
+"d": 1051
 },
 {
 "f": "audio/b1/02-v3.mp3",
@@ -81,9 +81,9 @@ const BOOKS=[
 "d": 820
 },
 {
-"f": "audio/b2/03-v3.mp3",
+"f": "audio/b2/03-v4.mp3",
 "t": "Chapter 3, Talking and listening",
-"d": 754
+"d": 759
 },
 {
 "f": "audio/b2/04.mp3",
