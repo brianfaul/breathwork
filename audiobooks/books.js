@@ -22,7 +22,7 @@ const BOOKS=[
 "d": 1193
 },
 {
-"f": "audio/b1/03-v7.mp3",
+"f": "audio/b1/03-v8.mp3",
 "t": "Chapter 3, Stability",
 "d": 962
 },
@@ -37,12 +37,12 @@ const BOOKS=[
 "d": 773
 },
 {
-"f": "audio/b1/06-v6.mp3",
+"f": "audio/b1/06-v7.mp3",
 "t": "Chapter 6, Meaning and faith",
 "d": 649
 },
 {
-"f": "audio/b1/07-v5.mp3",
+"f": "audio/b1/07-v6.mp3",
 "t": "Chapter 7, Staying well long term",
 "d": 718
 },
@@ -66,7 +66,7 @@ const BOOKS=[
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b2/00-v8.mp3",
+"f": "audio/b2/00-v9.mp3",
 "t": "Opening and introduction",
 "d": 349
 },
@@ -101,7 +101,7 @@ const BOOKS=[
 "d": 675
 },
 {
-"f": "audio/b2/07-v7.mp3",
+"f": "audio/b2/07-v8.mp3",
 "t": "Chapter 7, Children and the wider family",
 "d": 770
 },
@@ -160,9 +160,9 @@ const BOOKS=[
 "d": 468
 },
 {
-"f": "audio/b3/07-v4.mp3",
+"f": "audio/b3/07-v5.mp3",
 "t": "Month 4, Honesty, Days 92 to 106",
-"d": 550
+"d": 549
 },
 {
 "f": "audio/b3/08-v3.mp3",
@@ -180,7 +180,7 @@ const BOOKS=[
 "d": 549
 },
 {
-"f": "audio/b3/11-v4.mp3",
+"f": "audio/b3/11-v5.mp3",
 "t": "Month 6, Feelings, Days 152 to 166",
 "d": 611
 },
