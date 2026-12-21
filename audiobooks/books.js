@@ -7,9 +7,9 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00-v9.mp3",
+"f": "audio/b1/00-v10.mp3",
 "t": "Opening and introduction",
-"d": 435
+"d": 434
 },
 {
 "f": "audio/b1/01-v12.mp3",
@@ -135,9 +135,9 @@ const BOOKS=[
 "d": 757
 },
 {
-"f": "audio/b3/02-v4.mp3",
+"f": "audio/b3/02-v5.mp3",
 "t": "Month 1, Just for today, Days 17 to 31",
-"d": 492
+"d": 493
 },
 {
 "f": "audio/b3/03-v8.mp3",
@@ -170,9 +170,9 @@ const BOOKS=[
 "d": 418
 },
 {
-"f": "audio/b3/09-v5.mp3",
+"f": "audio/b3/09-v6.mp3",
 "t": "Month 5, People, Days 121 to 136",
-"d": 718
+"d": 719
 },
 {
 "f": "audio/b3/10-v4.mp3",
@@ -210,9 +210,9 @@ const BOOKS=[
 "d": 435
 },
 {
-"f": "audio/b3/17-v4.mp3",
+"f": "audio/b3/17-v5.mp3",
 "t": "Month 9, Meaning and a Higher Power, Days 242 to 256",
-"d": 591
+"d": 592
 },
 {
 "f": "audio/b3/18-v4.mp3",
