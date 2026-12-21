@@ -7,17 +7,17 @@ const BOOKS=[
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b1/00-v8.mp3",
+"f": "audio/b1/00-v9.mp3",
 "t": "Opening and introduction",
 "d": 435
 },
 {
-"f": "audio/b1/01-v11.mp3",
+"f": "audio/b1/01-v12.mp3",
 "t": "Chapter 1, Getting through today",
 "d": 1023
 },
 {
-"f": "audio/b1/02-v10.mp3",
+"f": "audio/b1/02-v11.mp3",
 "t": "Chapter 2, Cravings and hard moments",
 "d": 1193
 },
@@ -66,7 +66,7 @@ const BOOKS=[
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
 {
-"f": "audio/b2/00-v7.mp3",
+"f": "audio/b2/00-v8.mp3",
 "t": "Opening and introduction",
 "d": 349
 },
@@ -96,7 +96,7 @@ const BOOKS=[
 "d": 652
 },
 {
-"f": "audio/b2/06-v6.mp3",
+"f": "audio/b2/06-v7.mp3",
 "t": "Chapter 6, Cravings, slips and relapse: how to respond",
 "d": 675
 },
@@ -140,7 +140,7 @@ const BOOKS=[
 "d": 492
 },
 {
-"f": "audio/b3/03-v7.mp3",
+"f": "audio/b3/03-v8.mp3",
 "t": "Month 2, Riding cravings, Days 32 to 46",
 "d": 648
 },
