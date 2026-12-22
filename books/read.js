@@ -1,0 +1,121 @@
+const $ = (id) => document.getElementById(id);
+const id = new URLSearchParams(location.search).get('book');
+const book = BOOK_FILES[id] || BOOK_FILES[1];
+const key = 'lh-read-' + (BOOK_FILES[id] ? id : 1);
+const url = book.file + '?v=' + BOOKS_VERSION;
+const host = $('pages');
+
+document.title = book.title;
+$('title').textContent = book.title;
+$('dl').href = url;
+
+const store = {
+  get() { try { return +localStorage.getItem(key) || 1; } catch { return 1; } },
+  set(n) { try { localStorage.setItem(key, n); } catch { /* private browsing */ } }
+};
+
+function fail() {
+  $('msg').innerHTML = 'The book could not open here. Please check your internet and try again, or <a href="' + url + '">open the PDF itself</a>.';
+}
+
+try {
+  const pdfjs = await import('./vendor/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.mjs', location.href).href;
+  const task = pdfjs.getDocument({ url, standardFontDataUrl: new URL('vendor/standard_fonts/', location.href).href, isEvalSupported: false });
+  task.onProgress = ({ loaded, total }) => {
+    if (total && !host.children.length) $('msg').textContent = 'Opening the book… ' + Math.min(100, Math.round(100 * loaded / total)) + '%';
+  };
+  const pdf = await task.promise;
+  show(pdf);
+} catch (e) { console.error(e); fail(); }
+
+async function show(pdf) {
+  const total = pdf.numPages;
+  const first = (await pdf.getPage(1)).getViewport({ scale: 1 });
+  const boxes = [];
+  for (let n = 1; n <= total; n++) {
+    const d = document.createElement('div');
+    d.className = 'pg';
+    d.dataset.n = n;
+    d.style.aspectRatio = first.width + ' / ' + first.height;
+    host.append(d);
+    boxes.push(d);
+  }
+  $('msg').textContent = '';
+  $('foot').hidden = false;
+  // The front cover is not numbered, so the number printed on a page is one less than its place in the file.
+  $('of').textContent = 'of ' + (total - 2);
+
+  const live = new Map();
+  async function draw(d) {
+    if (live.has(d)) return;
+    const job = {};
+    live.set(d, job);
+    const page = await pdf.getPage(+d.dataset.n);
+    if (live.get(d) !== job) return;
+    // Extra sharpness so the words stay clear when someone pinches to zoom.
+    const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+    const vp = page.getViewport({ scale: d.clientWidth / first.width * dpr });
+    const c = document.createElement('canvas');
+    c.width = Math.floor(vp.width);
+    c.height = Math.floor(vp.height);
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', page.pageNumber === 1 ? 'Front cover' : 'Page ' + (page.pageNumber - 1));
+    job.task = page.render({ canvasContext: c.getContext('2d'), viewport: vp });
+    try { await job.task.promise; } catch { return; }
+    if (live.get(d) === job) d.replaceChildren(c);
+  }
+  function drop(d) {
+    const job = live.get(d);
+    if (!job) return;
+    live.delete(d);
+    if (job.task) job.task.cancel();
+    d.replaceChildren();
+  }
+  const near = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? draw(e.target) : drop(e.target))), { rootMargin: '1200px 0px' });
+
+  let cur = 1;
+  const topBar = () => document.querySelector('.bar').offsetHeight;
+  function goTo(n) {
+    cur = Math.max(1, Math.min(total, n));
+    window.scrollTo(0, boxes[cur - 1].offsetTop - topBar() - 6);
+    mark();
+  }
+  function mark() {
+    if (document.activeElement !== $('num')) $('num').value = cur === 1 ? 'Cover' : cur === total ? 'End' : cur - 1;
+    $('prev').disabled = cur === 1;
+    $('next').disabled = cur === total;
+    store.set(cur);
+  }
+  function locate() {
+    const step = boxes[1].offsetTop - boxes[0].offsetTop;
+    const y = window.scrollY + topBar() + window.innerHeight * 0.35;
+    cur = Math.max(1, Math.min(total, Math.floor((y - boxes[0].offsetTop) / step) + 1));
+    mark();
+  }
+  goTo(store.get());
+  boxes.forEach((d) => near.observe(d));
+
+  let t;
+  addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(locate, 80); }, { passive: true });
+  let w = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === w) return;
+    w = innerWidth;
+    const keep = cur;
+    [...live.keys()].forEach(drop);
+    near.disconnect();
+    goTo(keep);
+    boxes.forEach((d) => near.observe(d));
+  });
+  $('prev').onclick = () => goTo(cur - 1);
+  $('next').onclick = () => goTo(cur + 1);
+  $('num').onfocus = () => $('num').select();
+  $('num').onblur = mark;
+  $('go').onsubmit = (e) => {
+    e.preventDefault();
+    const n = parseInt($('num').value, 10);
+    $('num').blur();
+    if (n > 0) goTo(n + 1);
+  };
+}

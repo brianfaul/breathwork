@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Lighthouse Recovery Series: free books and audiobooks</title>
+<meta name="description" content="Three free recovery books by Brian Faul, Recovery Coach. Read them online or listen to the audiobooks.">
+<meta name="theme-color" content="#070c1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Lighthouse Recovery Series">
+<meta property="og:description" content="Three free recovery books by Brian Faul, Recovery Coach. Read them online or listen to the audiobooks.">
+<meta property="og:url" content="https://brianfaul.github.io/breathwork/books/">
+<meta property="og:image" content="https://brianfaul.github.io/breathwork/books/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../audiobooks/img/icon192.png">
+<link rel="apple-touch-icon" href="../audiobooks/img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <h1>The Lighthouse Recovery Series</h1>
+    <p class="by">Brian Faul, Recovery Coach</p>
+    <p class="lead">Three free books for people recovering from addiction, and for the families who love them. Read them here or listen to them.</p>
+  </div>
+</header>
+<main>
+  <section class="books" aria-label="The three books">
+    <article class="book">
+      <a class="cover" href="read.html?book=1" tabindex="-1" aria-hidden="true"><img src="img/cover1.jpg" width="560" height="795" alt=""></a>
+      <div class="info">
+        <h2>Service User's Manual to Sobriety</h2>
+        <p class="who">For people in early recovery</p>
+        <p class="line">A practical workbook for getting through each day.</p>
+        <div class="acts">
+          <a class="btn gold" href="read.html?book=1" aria-label="Read Service User's Manual to Sobriety">Read</a>
+          <a class="btn" href="../audiobooks/#book1" aria-label="Listen to Service User's Manual to Sobriety">Listen</a>
+        </div>
+        <p class="more"><a data-book="1" href="pdf/Service-Users-Manual-to-Sobriety.pdf" download>Download the PDF</a> (4.7 MB). Audiobook: about 2 hours.</p>
+      </div>
+    </article>
+    <article class="book">
+      <a class="cover" href="read.html?book=2" tabindex="-1" aria-hidden="true"><img src="img/cover2.jpg" width="560" height="795" alt=""></a>
+      <div class="info">
+        <h2>A Family Guide to Recovery</h2>
+        <p class="who">For families and friends</p>
+        <p class="line">How to support someone you love and look after yourself.</p>
+        <div class="acts">
+          <a class="btn gold" href="read.html?book=2" aria-label="Read A Family Guide to Recovery">Read</a>
+          <a class="btn" href="../audiobooks/#book2" aria-label="Listen to A Family Guide to Recovery">Listen</a>
+        </div>
+        <p class="more"><a data-book="2" href="pdf/A-Family-Guide-to-Recovery.pdf" download>Download the PDF</a> (4.4 MB). Audiobook: about 1 hour 45 minutes.</p>
+      </div>
+    </article>
+    <article class="book">
+      <a class="cover" href="read.html?book=3" tabindex="-1" aria-hidden="true"><img src="img/cover3.jpg" width="560" height="795" alt=""></a>
+      <div class="info">
+        <h2>A Light for Each Day</h2>
+        <p class="who">For anyone in recovery, from the first day to many years on</p>
+        <p class="line">A short reading for every day of the year.</p>
+        <div class="acts">
+          <a class="btn gold" href="read.html?book=3" aria-label="Read A Light for Each Day">Read</a>
+          <a class="btn" href="../audiobooks/#book3" aria-label="Listen to A Light for Each Day">Listen</a>
+        </div>
+        <p class="more"><a data-book="3" href="pdf/A-Light-for-Each-Day.pdf" download>Download the PDF</a> (1.5 MB). Audiobook: nearly 4 hours.</p>
+      </div>
+    </article>
+  </section>
+
+  <p class="together">Each book stands on its own, but they work best side by side.</p>
+
+  <section class="listen">
+    <h2>All the audiobooks in one place</h2>
+    <p>The free Lighthouse Audiobooks app keeps your place, and can save the books to your phone for listening without internet.</p>
+    <div class="acts">
+      <a class="btn gold" href="../audiobooks/">Open the audiobooks app</a>
+      <a class="btn" href="https://drive.google.com/drive/folders/1sigyDyytapVxbQDtRxdm9leziaPpRj8h">Audio files on Google Drive</a>
+    </div>
+  </section>
+
+  <section class="help">
+    <h2>If you need help now</h2>
+    <p>These books are for information and support only. They do not replace a doctor, clinic or other qualified professional. Do not stop, start or change any substance or medicine without medical advice.</p>
+    <ul>
+      <li><span>Emergency, from any cell phone</span><a href="tel:112">112</a></li>
+      <li><span>Substance Abuse Helpline (free)</span><a href="tel:0800121314">0800 12 13 14</a></li>
+      <li><span>Suicide Crisis Helpline (free)</span><a href="tel:0800567567">0800 567 567</a></li>
+    </ul>
+    <p class="small">These are South African numbers. In another country, call your local emergency number.</p>
+  </section>
+</main>
+<footer>
+  <p><a href="https://lifecoacher.co.za">lifecoacher.co.za</a></p>
+  <p>© 2027 Brian Faul. All rights reserved. Please share these books: you may copy, print and pass them on free of charge, as long as you name Brian Faul as the author, do not change the words, and do not sell them or use them to make money.</p>
+</footer>
+<script src="version.js"></script>
+<script>
+document.querySelectorAll('a[data-book]').forEach(function (a) {
+  a.href = BOOK_FILES[a.dataset.book].file + '?v=' + BOOKS_VERSION;
+});
+</script>
+</body>
+</html>

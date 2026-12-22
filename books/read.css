@@ -1,0 +1,18 @@
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #070c1c; color: #f5f2ea; font: 1rem/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif; }
+a, button { color: #f2cf7a; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #f2cf7a; outline-offset: 2px; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: env(safe-area-inset-top) 14px 0; background: #101831; }
+.bar h1 { flex: 1; min-width: 0; margin: 0; font: 600 1rem/1.2 'Fraunces', Georgia, serif; text-align: center; }
+.bar a { font-size: 0.92rem; font-weight: 600; text-decoration: none; padding: 14px 0; white-space: nowrap; }
+#msg { text-align: center; padding: 60px 24px; }
+#msg:empty { display: none; }
+#pages { max-width: 760px; margin: 0 auto; padding: 10px 6px 90px; }
+.pg { background: #fff; margin: 0 auto 10px; width: 100%; overflow: hidden; }
+.pg canvas { display: block; width: 100%; height: 100%; }
+.foot { position: fixed; bottom: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: #101831; }
+.foot button { min-width: 84px; min-height: 44px; border: 1px solid #f2cf7a; border-radius: 999px; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.foot form { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.92rem; }
+.foot input { width: 58px; min-height: 40px; font-size: 1rem; text-align: center; border-radius: 8px; border: 1px solid rgba(245,242,234,0.35); background: #070c1c; color: inherit; }
