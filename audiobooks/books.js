@@ -37,7 +37,7 @@ const BOOKS=[
 "d": 770
 },
 {
-"f": "audio/b1/06-v8.mp3",
+"f": "audio/b1/06-v9.mp3",
 "t": "Chapter 6, Meaning and faith",
 "d": 646
 },
@@ -130,124 +130,124 @@ const BOOKS=[
 "d": 426
 },
 {
-"f": "audio/b3/01-v6.mp3",
+"f": "audio/b3/01-v7.mp3",
 "t": "Month 1, Just for today, Days 1 to 16",
 "d": 757
 },
 {
-"f": "audio/b3/02-v5.mp3",
+"f": "audio/b3/02-v6.mp3",
 "t": "Month 1, Just for today, Days 17 to 31",
-"d": 493
+"d": 494
 },
 {
-"f": "audio/b3/03-v8.mp3",
+"f": "audio/b3/03-v9.mp3",
 "t": "Month 2, Riding cravings, Days 32 to 46",
 "d": 648
 },
 {
-"f": "audio/b3/04-v5.mp3",
+"f": "audio/b3/04-v6.mp3",
 "t": "Month 2, Riding cravings, Days 47 to 61",
-"d": 495
+"d": 497
 },
 {
-"f": "audio/b3/05-v7.mp3",
+"f": "audio/b3/05-v8.mp3",
 "t": "Month 3, A steady life, Days 62 to 76",
-"d": 653
+"d": 654
 },
 {
-"f": "audio/b3/06-v5.mp3",
+"f": "audio/b3/06-v6.mp3",
 "t": "Month 3, A steady life, Days 77 to 91",
-"d": 468
+"d": 470
 },
 {
-"f": "audio/b3/07-v5.mp3",
+"f": "audio/b3/07-v6.mp3",
 "t": "Month 4, Honesty, Days 92 to 106",
 "d": 549
 },
 {
-"f": "audio/b3/08-v3.mp3",
+"f": "audio/b3/08-v4.mp3",
 "t": "Month 4, Honesty, Days 107 to 120",
-"d": 418
+"d": 421
 },
 {
-"f": "audio/b3/09-v6.mp3",
+"f": "audio/b3/09-v7.mp3",
 "t": "Month 5, People, Days 121 to 136",
 "d": 719
 },
 {
-"f": "audio/b3/10-v4.mp3",
+"f": "audio/b3/10-v5.mp3",
 "t": "Month 5, People, Days 137 to 151",
-"d": 549
+"d": 552
 },
 {
-"f": "audio/b3/11-v5.mp3",
+"f": "audio/b3/11-v6.mp3",
 "t": "Month 6, Feelings, Days 152 to 166",
 "d": 611
 },
 {
-"f": "audio/b3/12-v4.mp3",
+"f": "audio/b3/12-v5.mp3",
 "t": "Month 6, Feelings, Days 167 to 180",
-"d": 430
+"d": 433
 },
 {
-"f": "audio/b3/13-v4.mp3",
+"f": "audio/b3/13-v5.mp3",
 "t": "Month 7, Shame, slips and starting again, Days 181 to 196",
 "d": 741
 },
 {
-"f": "audio/b3/14-v4.mp3",
+"f": "audio/b3/14-v5.mp3",
 "t": "Month 7, Shame, slips and starting again, Days 197 to 211",
-"d": 465
+"d": 469
 },
 {
-"f": "audio/b3/15-v5.mp3",
+"f": "audio/b3/15-v6.mp3",
 "t": "Month 8, Gratitude and hope, Days 212 to 226",
 "d": 534
 },
 {
-"f": "audio/b3/16-v4.mp3",
+"f": "audio/b3/16-v5.mp3",
 "t": "Month 8, Gratitude and hope, Days 227 to 241",
-"d": 435
+"d": 438
 },
 {
-"f": "audio/b3/17-v5.mp3",
+"f": "audio/b3/17-v6.mp3",
 "t": "Month 9, Meaning and a Higher Power, Days 242 to 256",
 "d": 592
 },
 {
-"f": "audio/b3/18-v4.mp3",
+"f": "audio/b3/18-v5.mp3",
 "t": "Month 9, Meaning and a Higher Power, Days 257 to 270",
-"d": 466
+"d": 469
 },
 {
-"f": "audio/b3/19-v4.mp3",
+"f": "audio/b3/19-v5.mp3",
 "t": "Month 10, Giving back, Days 271 to 286",
 "d": 554
 },
 {
-"f": "audio/b3/20-v3.mp3",
+"f": "audio/b3/20-v4.mp3",
 "t": "Month 10, Giving back, Days 287 to 301",
-"d": 409
+"d": 412
 },
 {
-"f": "audio/b3/21-v6.mp3",
+"f": "audio/b3/21-v7.mp3",
 "t": "Month 11, Hard days and holidays, Days 302 to 316",
 "d": 619
 },
 {
-"f": "audio/b3/22-v5.mp3",
+"f": "audio/b3/22-v6.mp3",
 "t": "Month 11, Hard days and holidays, Days 317 to 330",
-"d": 436
+"d": 440
 },
 {
-"f": "audio/b3/23-v4.mp3",
+"f": "audio/b3/23-v5.mp3",
 "t": "Month 12, Staying well for life, Days 331 to 348",
-"d": 729
+"d": 728
 },
 {
-"f": "audio/b3/24-v5.mp3",
+"f": "audio/b3/24-v6.mp3",
 "t": "Month 12, Staying well for life, Days 349 to 365",
-"d": 485
+"d": 489
 },
 {
 "f": "audio/b3/25-v7.mp3",
