@@ -4,5 +4,7 @@ window.BOOKS_VERSION = '2026-12-22';
 window.BOOK_FILES = {
   1: { title: "Service User's Manual to Sobriety", file: 'pdf/Service-Users-Manual-to-Sobriety.pdf' },
   2: { title: 'A Family Guide to Recovery', file: 'pdf/A-Family-Guide-to-Recovery.pdf' },
-  3: { title: 'A Light for Each Day', file: 'pdf/A-Light-for-Each-Day.pdf' }
+  3: { title: 'A Light for Each Day', file: 'pdf/A-Light-for-Each-Day.pdf' },
+  // Book 1 with the space for the foreword. Not linked from the page: read.html?book=foreword&page=5
+  foreword: { title: "Service User's Manual to Sobriety", file: 'pdf/Service-Users-Manual-to-Sobriety-foreword-copy.pdf' }
 };

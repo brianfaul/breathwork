@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
-const id = new URLSearchParams(location.search).get('book');
+const query = new URLSearchParams(location.search);
+const id = query.get('book');
+const startAt = (parseInt(query.get('page'), 10) || 0) + 1;
 const book = BOOK_FILES[id] || BOOK_FILES[1];
 const key = 'lh-read-' + (BOOK_FILES[id] ? id : 1);
 const url = book.file + '?v=' + BOOKS_VERSION;
@@ -10,7 +12,7 @@ $('title').textContent = book.title;
 $('dl').href = url;
 
 const store = {
-  get() { try { return +localStorage.getItem(key) || 1; } catch { return 1; } },
+  get() { try { return +localStorage.getItem(key) || startAt; } catch { return startAt; } },
   set(n) { try { localStorage.setItem(key, n); } catch { /* private browsing */ } }
 };
 
