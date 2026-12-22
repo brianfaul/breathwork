@@ -255,5 +255,239 @@ const BOOKS=[
 "d": 235
 }
 ]
+},
+{
+"id": 4,
+"title": "The Science of Recovery",
+"sub": "How the brain and body heal from addiction and trauma",
+"cover": "img/cover4.jpg",
+"about": "The science behind recovery in plain language: how the healing brain rewires, trauma and the body, families, and the tools that help, from breathwork and somatic work to EMDR and mindfulness. Written for people in recovery, families and helpers. Read by Emma. Includes the foreword by Doctor Hermann Reuter.",
+"ch": [
+{
+"f": "audio/b4/00-v1.mp3",
+"t": "Opening",
+"d": 7
+},
+{
+"f": "audio/b4/01-v1.mp3",
+"t": "Dedication and where to find help",
+"d": 64
+},
+{
+"f": "audio/b4/02-v1.mp3",
+"t": "Foreword by Doctor Hermann Reuter",
+"d": 268
+},
+{
+"f": "audio/b4/03-v1.mp3",
+"t": "Before We Begin, A Word From the Author",
+"d": 442
+},
+{
+"f": "audio/b4/04-v1.mp3",
+"t": "Part One",
+"d": 8
+},
+{
+"f": "audio/b4/05-v1.mp3",
+"t": "Chapter 1, What Actually Happens When Someone Begins to Heal",
+"d": 461
+},
+{
+"f": "audio/b4/06-v1.mp3",
+"t": "Chapter 2, Neuroplasticity, The Brain That Rewires Itself",
+"d": 344
+},
+{
+"f": "audio/b4/07-v1.mp3",
+"t": "Chapter 3, The Window of Tolerance, Working Within It Widening It",
+"d": 389
+},
+{
+"f": "audio/b4/08-v1.mp3",
+"t": "Chapter 4, Shame Guilt and the Healing Brain",
+"d": 398
+},
+{
+"f": "audio/b4/09-v1.mp3",
+"t": "Chapter 5, Sleep Nutrition and the Recovering Nervous System",
+"d": 512
+},
+{
+"f": "audio/b4/10-v1.mp3",
+"t": "Part Two",
+"d": 8
+},
+{
+"f": "audio/b4/11-v1.mp3",
+"t": "Chapter 6, Beyond the Obvious",
+"d": 320
+},
+{
+"f": "audio/b4/12-v1.mp3",
+"t": "Chapter 7, Food and the Body, When Eating Becomes the Enemy",
+"d": 491
+},
+{
+"f": "audio/b4/13-v1.mp3",
+"t": "Chapter 8, Sex Intimacy and Pornography, The Hidden Addiction",
+"d": 398
+},
+{
+"f": "audio/b4/14-v1.mp3",
+"t": "Chapter 9, Gaming Screens and the Digital Trap",
+"d": 345
+},
+{
+"f": "audio/b4/15-v1.mp3",
+"t": "Chapter 10, Work Busyness and the Addiction to Achievement",
+"d": 285
+},
+{
+"f": "audio/b4/16-v1.mp3",
+"t": "Chapter 11, Gambling Revisited, Township Informal and Online",
+"d": 686
+},
+{
+"f": "audio/b4/17-v1.mp3",
+"t": "Part Three",
+"d": 8
+},
+{
+"f": "audio/b4/18-v1.mp3",
+"t": "Chapter 12, When the Past Wont Stay There",
+"d": 528
+},
+{
+"f": "audio/b4/19-v1.mp3",
+"t": "Chapter 13, Intergenerational Trauma, What Gets Passed Down and How",
+"d": 376
+},
+{
+"f": "audio/b4/20-v1.mp3",
+"t": "Chapter 14, The Body Keeps the Score, Somatic Memory and Stored Trauma",
+"d": 310
+},
+{
+"f": "audio/b4/21-v1.mp3",
+"t": "Chapter 15, Cultural and Community Trauma, The South African Context",
+"d": 626
+},
+{
+"f": "audio/b4/22-v1.mp3",
+"t": "Part Four",
+"d": 9
+},
+{
+"f": "audio/b4/23-v1.mp3",
+"t": "Chapter 16, How Addiction Reshapes a Family",
+"d": 552
+},
+{
+"f": "audio/b4/24-v1.mp3",
+"t": "Chapter 17, Children Growing Up in Addicted Homes",
+"d": 786
+},
+{
+"f": "audio/b4/25-v1.mp3",
+"t": "Chapter 18, The Partner, Codependency Enabling and Survival",
+"d": 577
+},
+{
+"f": "audio/b4/26-v1.mp3",
+"t": "Chapter 19, The Ward, What I Learned From the Inside",
+"d": 375
+},
+{
+"f": "audio/b4/27-v1.mp3",
+"t": "Chapter 20, Rebuilding Trust, What Recovery Looks Like for the Whole Family",
+"d": 202
+},
+{
+"f": "audio/b4/28-v1.mp3",
+"t": "Part Five",
+"d": 7
+},
+{
+"f": "audio/b4/29-v1.mp3",
+"t": "Chapter 21, Why Tools Matter, The Science Behind Practice",
+"d": 543
+},
+{
+"f": "audio/b4/30-v1.mp3",
+"t": "Chapter 22, Advanced Breathwork, Going Deeper Than the Basics",
+"d": 486
+},
+{
+"f": "audio/b4/31-v1.mp3",
+"t": "Chapter 23, Somatic Experiencing, Tracking Sensation Pendulation Titration",
+"d": 614
+},
+{
+"f": "audio/b4/32-v1.mp3",
+"t": "Chapter 24, EMDR in Plain Language, What It Is and How It Works",
+"d": 281
+},
+{
+"f": "audio/b4/33-v1.mp3",
+"t": "Chapter 25, Mindfulness and Presence, Not Just Meditation",
+"d": 446
+},
+{
+"f": "audio/b4/34-v1.mp3",
+"t": "Chapter 26, Movement Rhythm and the Regulated Body",
+"d": 480
+},
+{
+"f": "audio/b4/35-v1.mp3",
+"t": "Chapter 27, Creative Expression, Art Music Writing as Healing",
+"d": 561
+},
+{
+"f": "audio/b4/36-v1.mp3",
+"t": "Chapter 28, Nature Community and Spiritual Connection",
+"d": 489
+},
+{
+"f": "audio/b4/37-v1.mp3",
+"t": "Part Six",
+"d": 8
+},
+{
+"f": "audio/b4/38-v1.mp3",
+"t": "Chapter 29, Identity Beyond Addiction, Who Am I Now",
+"d": 718
+},
+{
+"f": "audio/b4/39-v1.mp3",
+"t": "Chapter 30, Purpose Meaning and Post-Traumatic Growth",
+"d": 522
+},
+{
+"f": "audio/b4/40-v1.mp3",
+"t": "Chapter 31, Relapse Revisited, Deeper Understanding Stronger Response",
+"d": 491
+},
+{
+"f": "audio/b4/41-v1.mp3",
+"t": "Chapter 32, The Long Road, What Sustained Recovery Actually Looks Like",
+"d": 481
+},
+{
+"f": "audio/b4/42-v1.mp3",
+"t": "Companion Section, A Word to Counsellors and Helpers, Adapting These Practices",
+"d": 381
+},
+{
+"f": "audio/b4/43-v1.mp3",
+"t": "Appendix E, Practical Guidance, Breathwork and Somatic Practices",
+"d": 591
+},
+{
+"f": "audio/b4/44-v1.mp3",
+"t": "Closing",
+"d": 10
+}
+]
 }
 ];

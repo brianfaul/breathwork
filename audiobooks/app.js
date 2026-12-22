@@ -65,7 +65,7 @@
       el.innerHTML = `<img src="${b.cover}" alt="">
         <div style="flex:1;min-width:0">
           <div class="t">${esc(b.title)}</div>
-          <div class="s">Book ${b.id} of 3 · ${b.ch.length} parts · ${fmtLong(total(b))}</div>
+          <div class="s">Book ${b.id} of ${BOOKS.length} · ${b.ch.length} parts · ${fmtLong(total(b))}</div>
           ${listened(b) > 0 ? `<div class="p">${p >= 100 ? 'Finished' : p < 1 ? 'Started' : p + '% listened'}</div><div class="prog"><i style="width:${p}%"></i></div>` : '<div class="p">Tap to start</div>'}
         </div>`;
       el.onclick = () => openBook(b.id);
@@ -365,10 +365,10 @@
     const mb = Math.round(BOOKS.reduce((s, b) => s + total(b), 0) * 40 / 8 / 1024);
     if (have === all) {
       btn.hidden = true;
-      note.textContent = 'All 3 books are saved on this phone. They play without data.';
+      note.textContent = `All ${BOOKS.length} books are saved on this phone. They play without data.`;
     } else {
-      btn.textContent = have ? 'Finish saving all 3 books' : 'Save all 3 books to phone';
-      note.textContent = `About ${mb} MB in all. Best on Wi-Fi. Then all three books play without data.`;
+      btn.textContent = have ? `Finish saving all ${BOOKS.length} books` : `Save all ${BOOKS.length} books to phone`;
+      note.textContent = `About ${mb} MB in all. Best on Wi-Fi. Then all ${BOOKS.length} books play without data.`;
       btn.onclick = saveAll;
     }
   }
@@ -390,7 +390,7 @@
       }
     } catch (e) {
       const full = e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''));
-      note.textContent = full ? 'Not enough free space on this phone to save all three books. Free up some space, or save one book at a time.'
+      note.textContent = full ? `Not enough free space on this phone to save all ${BOOKS.length} books. Free up some space, or save one book at a time.`
         : !navigator.onLine ? 'Saving stopped because the internet dropped. Tap to carry on.'
         : 'Saving stopped. Tap to carry on. If it keeps stopping, open this page in Chrome.';
       downloading = false; btn.disabled = false;
