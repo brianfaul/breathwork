@@ -1,21 +1,26 @@
-const CACHE_NAME = 'tidal-v33';
+const CACHE_NAME = 'tidal-v34';
+// The app now lives in breathe/. Phones that installed it from here still start here and are sent on,
+// so keep both the forwarding pages and the app itself ready for use without internet.
 const SHELL = [
   './',
   'index.html',
-  'style.css',
-  'app.js',
   'help.html',
-  'anchor-audio.js',
-  'manifest.webmanifest',
-  'icons/icon.svg',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/apple-touch-icon.png',
-  'fonts/Fraunces-SemiBold.ttf',
-  'fonts/Fraunces-SemiBoldItalic.ttf',
-  'audio/breathe-in.mp3',
-  'audio/hold.mp3',
-  'audio/breathe-out.mp3',
+  'breathe/',
+  'breathe/index.html',
+  'breathe/style.css',
+  'breathe/app.js',
+  'breathe/help.html',
+  'breathe/anchor-audio.js',
+  'breathe/manifest.webmanifest',
+  'breathe/icons/icon.svg',
+  'breathe/icons/icon-192.png',
+  'breathe/icons/icon-512.png',
+  'breathe/icons/apple-touch-icon.png',
+  'breathe/fonts/Fraunces-SemiBold.ttf',
+  'breathe/fonts/Fraunces-SemiBoldItalic.ttf',
+  'breathe/audio/breathe-in.mp3',
+  'breathe/audio/hold.mp3',
+  'breathe/audio/breathe-out.mp3',
 ];
 
 self.addEventListener('install', (event) => {
