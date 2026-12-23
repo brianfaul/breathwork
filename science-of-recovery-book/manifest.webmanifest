@@ -3,7 +3,7 @@
   "short_name": "Recovery Book",
   "description": "Read The Science of Recovery by Brian Faul.",
   "id": "/breathwork/science-of-recovery-book/",
-  "start_url": "read.html",
+  "start_url": "read.html?app=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f2557",

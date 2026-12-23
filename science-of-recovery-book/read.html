@@ -23,7 +23,11 @@
   <button id="next">Next</button>
 </nav>
 <script src="../books/version.js"></script>
-<script>window.BOOK_ID = 'recovery';</script>
+<script>
+window.BOOK_ID = 'recovery';
+// Opened from its own home-screen icon: tells install.js on the About page to hide its button
+if (new URLSearchParams(location.search).has('app')) try { localStorage.setItem('installed:' + new URL('./', location.href).pathname, '1'); } catch (e) {}
+</script>
 <script type="module" src="../books/read.js"></script>
 </body>
 </html>
