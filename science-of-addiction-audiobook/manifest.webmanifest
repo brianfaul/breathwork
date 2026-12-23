@@ -1,0 +1,32 @@
+{
+  "name": "The Science of Addiction, Trauma and Recovery Audiobook",
+  "short_name": "Addiction Audiobook",
+  "description": "The whole audiobook of The Science of Addiction, Trauma and Recovery by Brian Faul.",
+  "id": "/breathwork/science-of-addiction-audiobook/",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05365c",
+  "theme_color": "#05365c",
+  "icons": [
+    {
+      "src": "img/icon192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
