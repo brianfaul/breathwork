@@ -12,7 +12,7 @@
   } catch (e) {}
   // The Breathwork app covers the whole site, so while it is installed Android opens these pages
   // inside it and Chrome won't offer a second icon. The books have to go on first.
-  const breathwork = '<p>Still not working? <b>Brian\'s Breathwork App</b> can stop other icons from being added. If it is on this phone, remove its icon, add this one, then <a href="../">add the Breathwork App again</a>.</p>';
+  const breathwork = '<p>Still not working? <b>Brian\'s Breathwork App</b> can stop other icons from being added. If it is on this phone, uninstall it (Settings, Apps, Breathwork, Uninstall), add this one, then <a href="../">add the Breathwork App again</a>.</p>';
   const chrome = '<p><a href="intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end">Open this page in Chrome</a> and tap <b>Put on my home screen</b> there.</p>';
   let offer = null; // Chrome's own install prompt, once it is ready
   if (standalone && mine) btn.hidden = true;
