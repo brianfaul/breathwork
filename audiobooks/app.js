@@ -224,7 +224,7 @@
         }
       } catch (e) {}
     }
-    $('pBk').textContent = navigator.onLine ? 'Could not load this part. Tap play to try again.' : 'No internet. Save the book to your phone to listen offline.';
+    $('pBk').textContent = navigator.onLine ? 'Could not load this part. Tap play to try again.' : 'No internet. Save the book to listen offline.';
   });
 
   $('seek').addEventListener('input', () => { dragging = true; $('tNow').textContent = fmt($('seek').value); });
@@ -280,6 +280,9 @@
   window.addEventListener('pagehide', () => savePos(true));
 
   /* ---------- Save to phone (offline) ---------- */
+  // On a slow connection this file can run with an older saved page, so don't count on the newer parts
+  const steps = window.installSteps || { button: 'Put on my home screen', device: 'phone', phone: true, html: '<p>Open your browser menu and choose <b>Add to Home Screen</b> or <b>Install</b>.</p>' };
+  const DEVICE = steps.device; // phone, iPad or computer
   let downloading = false;
   async function cachedCount(b) {
     if (!('caches' in window)) return -1;
@@ -292,30 +295,34 @@
   function inAppBrowser() { return /; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok/i.test(navigator.userAgent); }
   function canSave() { return 'caches' in window && 'serviceWorker' in navigator && window.isSecureContext && !inAppBrowser(); }
   async function refreshDownload(b) {
+    // The whole book as an ordinary file, to keep or play anywhere
+    if ($('fileBtn') && b.full) $('fileBtn').href = b.full;
+    if ($('shareBook')) $('shareBook').dataset.share = `${b.title}, a free audiobook by Brian Faul. Listen here:`;
+    if ($('fileNote')) $('fileNote').textContent = `One mp3 file, about ${Math.round(total(b) * 40000 / 8 / 1e6)} MB. Play it anywhere, or copy it to another device.`;
     const btn = $('dlBtn'), note = $('dlNote');
     if (!canSave()) {
       btn.hidden = true;
-      note.textContent = "Saving to the phone doesn't work in this window. Open this page in Chrome instead: tap the menu (⋮ or ⋯) and choose \u201cOpen in Chrome\u201d or \u201cOpen in browser\u201d. You can still listen here with internet.";
+      note.textContent = `Saving to the ${DEVICE} doesn't work in this window. Open this page in Chrome instead: tap the menu (⋮ or ⋯) and choose \u201cOpen in Chrome\u201d or \u201cOpen in browser\u201d. You can still listen here with internet.`;
       return;
     }
     btn.hidden = false;
     if (downloading) return;
     let n;
     try { n = await cachedCount(b); } catch (e) {
-      btn.hidden = true; note.textContent = "Saving to the phone doesn't work in this browser. Open this page in Chrome to save books for offline listening.";
+      btn.hidden = true; note.textContent = `Saving to the ${DEVICE} doesn't work in this browser. Open this page in Chrome to save books for offline listening.`;
       return;
     }
     const mb = Math.round(total(b) * 40 / 8 / 1024);
     if (n === b.ch.length) {
-      btn.textContent = 'Remove from phone';
-      note.textContent = 'Saved on this phone. Plays without data.';
+      btn.textContent = `Remove from ${DEVICE}`;
+      note.textContent = `Saved on this ${DEVICE}. Plays without data.`;
       btn.onclick = async () => {
         const cache = await caches.open(AUDIO_CACHE);
         for (const c of b.ch) await cache.delete(new URL(c.f, location.href).href);
         refreshDownload(b);
       };
     } else {
-      btn.textContent = 'Save to phone';
+      btn.textContent = `Save to ${DEVICE}`;
       note.textContent = `About ${mb} MB. Best on Wi-Fi. Then it plays without data.`;
       btn.onclick = () => download(b);
     }
@@ -338,7 +345,7 @@
       }
     } catch (e) {
       const full = e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''));
-      note.textContent = full ? 'Not enough free space on this phone to save this book. Free up some space, then tap to carry on.'
+      note.textContent = full ? `Not enough free space on this ${DEVICE} to save this book. Free up some space, then tap to carry on.`
         : !navigator.onLine ? 'Saving stopped because the internet dropped. Tap to carry on.'
         : 'Saving stopped. Tap to carry on. If it keeps stopping, open this page in Chrome.';
       downloading = false; btn.disabled = false;
@@ -365,9 +372,9 @@
     const mb = Math.round(BOOKS.reduce((s, b) => s + total(b), 0) * 40 / 8 / 1024);
     if (have === all) {
       btn.hidden = true;
-      note.textContent = 'All 3 books are saved on this phone. They play without data.';
+      note.textContent = `All 3 books are saved on this ${DEVICE}. They play without data.`;
     } else {
-      btn.textContent = have ? 'Finish saving all 3 books' : 'Save all 3 books to phone';
+      btn.textContent = have ? 'Finish saving all 3 books' : `Save all 3 books to ${DEVICE}`;
       note.textContent = `About ${mb} MB in all. Best on Wi-Fi. Then all three books play without data.`;
       btn.onclick = saveAll;
     }
@@ -390,7 +397,7 @@
       }
     } catch (e) {
       const full = e && (e.name === 'QuotaExceededError' || /quota/i.test(e.message || ''));
-      note.textContent = full ? 'Not enough free space on this phone to save all three books. Free up some space, or save one book at a time.'
+      note.textContent = full ? `Not enough free space on this ${DEVICE} to save all three books. Free up some space, or save one book at a time.`
         : !navigator.onLine ? 'Saving stopped because the internet dropped. Tap to carry on.'
         : 'Saving stopped. Tap to carry on. If it keeps stopping, open this page in Chrome.';
       downloading = false; btn.disabled = false;
@@ -407,35 +414,20 @@
   $('helpClose').onclick = () => { $('helpSheet').hidden = true; };
   $('helpSheet').addEventListener('click', (e) => { if (e.target === $('helpSheet')) $('helpSheet').hidden = true; });
 
-  $('shareBtn').onclick = async () => {
-    const url = new URL('./', location.href).href;
-    const data = { title: 'Lighthouse Audiobooks', text: 'Free recovery audiobooks by Brian Faul, Recovery Coach:', url };
-    if (navigator.share) { try { await navigator.share(data); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText(url); $('shareBtn').textContent = 'Link copied'; } catch (e) { prompt('Copy this link:', url); }
-  };
-
   let deferred = null;
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const ua = navigator.userAgent;
-  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isMobile = isIOS || /Android|Mobile/i.test(ua);
-  function installTipText() {
-    if (inAppBrowser()) return 'To put this app on your home screen, first open this page in Chrome (or Safari on iPhone): tap the menu (⋮ or ⋯) and choose \u201cOpen in Chrome\u201d or \u201cOpen in browser\u201d.';
-    if (isIOS) return 'To put this app on your home screen: tap the Share button (the square with an arrow) at the bottom of Safari, then tap <b>Add to Home Screen</b>.';
-    if (isMobile) return 'To put this app on your home screen: tap the browser menu (⋮) and choose <b>Add to home screen</b> or <b>Install app</b>.';
-    return 'To keep this app on your computer: click the install icon at the right end of the address bar, or open the browser menu (⋮) and choose <b>Install Lighthouse Audiobooks</b> (in Chrome or Edge).';
-  }
-  if (standalone) { $('installBox').hidden = true; $('installTip').hidden = true; }
-  else { $('installTip').innerHTML = installTipText(); }
+  const askText = steps.phone ? 'Put the app on my home screen' : 'Put the app on my computer';
+  $('installBtn').textContent = $('homeYes').textContent = askText;
+  if (standalone) $('installBox').hidden = true;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault(); deferred = e;
-    if (!standalone) { $('installBox').hidden = false; $('installTip').hidden = true; }
+    $('installTip').hidden = true;
   });
   $('installBtn').onclick = async () => {
-    if (!deferred) return;
-    deferred.prompt();
-    try { await deferred.userChoice; } catch (e) {}
-    deferred = null; $('installBox').hidden = true;
+    if (!deferred) { $('installTip').innerHTML = steps.html; $('installTip').hidden = false; return; }
+    const offer = deferred; deferred = null;
+    offer.prompt();
+    try { await offer.userChoice; } catch (e) {}
   };
   // After a book is saved, offer the home-screen shortcut (unless the app is already installed)
   let installedNow = false;
@@ -448,17 +440,17 @@
     if (deferred) {
       deferred.prompt();
       try { await deferred.userChoice; } catch (e) {}
-      deferred = null; $('installBox').hidden = true; $('homeSheet').hidden = true;
+      deferred = null; $('homeSheet').hidden = true;
     } else {
       $('homeYes').hidden = true;
-      $('homeTip').innerHTML = installTipText(); $('homeTip').hidden = false;
+      $('homeTip').innerHTML = steps.html; $('homeTip').hidden = false;
       $('homeNo').textContent = 'Done';
     }
   };
   $('homeNo').onclick = () => { $('homeSheet').hidden = true; $('homeNo').textContent = 'Not now'; };
   $('homeSheet').addEventListener('click', (e) => { if (e.target === $('homeSheet')) $('homeSheet').hidden = true; });
   window.addEventListener('appinstalled', () => { installedNow = true; $('homeSheet').hidden = true; });
-  window.addEventListener('appinstalled', () => { $('installBox').hidden = true; $('installTip').hidden = true; });
+  window.addEventListener('appinstalled', () => { $('installBox').hidden = true; });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => reg.update()).catch(() => {}));

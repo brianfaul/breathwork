@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tidal-v34';
+const CACHE_NAME = 'tidal-v35';
 // The app now lives in breathe/. Phones that installed it from here still start here and are sent on,
 // so keep both the forwarding pages and the app itself ready for use without internet.
 const SHELL = [
@@ -12,6 +12,8 @@ const SHELL = [
   'breathe/help.html',
   'breathe/anchor-audio.js',
   'breathe/manifest.webmanifest',
+  'books/install-steps.js',
+  'books/share.js',
   'breathe/icons/icon.svg',
   'breathe/icons/icon-192.png',
   'breathe/icons/icon-512.png',

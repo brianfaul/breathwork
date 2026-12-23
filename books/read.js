@@ -126,3 +126,8 @@ async function show(pdf) {
     if (n > 0) goTo(n + behind);
   };
 }
+
+// Opened from its own home-screen icon: save the book, so next time it opens without internet
+if (query.has('app') && 'serviceWorker' in navigator) {
+  setTimeout(() => navigator.serviceWorker.register(new URL('sw.js', location.href), { updateViaCache: 'none' }).catch(() => {}), 3000);
+}

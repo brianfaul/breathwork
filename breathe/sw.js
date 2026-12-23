@@ -1,5 +1,5 @@
 // Not 'tidal-': the old worker one folder up clears caches with that name.
-const CACHE_NAME = 'breathe-v1';
+const CACHE_NAME = 'breathe-v2';
 const SHELL = [
   './',
   'index.html',
@@ -8,6 +8,8 @@ const SHELL = [
   'help.html',
   'anchor-audio.js',
   'manifest.webmanifest',
+  '../books/install-steps.js',
+  '../books/share.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

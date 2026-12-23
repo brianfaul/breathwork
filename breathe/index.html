@@ -130,12 +130,12 @@
 
     <a class="share-btn" href="https://wa.me/?text=I%27ve%20been%20using%20this%20free%20breathing%20app%20to%20calm%20stress%2C%20anxiety%20and%20cravings.%20It%20works%20on%20your%20phone%2C%20no%20sign-up%20needed%3A%20https%3A//brianfaul.github.io/breathwork/breathe/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z" fill="currentColor"/></svg> Share on WhatsApp</a>
 
-    <button class="install-btn" id="installBtn" type="button" hidden>
+    <button class="install-btn" type="button" data-share="I've been using this free breathing app to calm stress, anxiety and cravings. It works on your phone, no sign-up needed:">Share this app</button>
+    <button class="install-btn" id="installBtn" type="button">
       <svg viewBox="0 0 24 24" class="icon"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-      Install app
+      <span id="installLabel">Put on my home screen</span>
     </button>
-    <p class="install-tip" id="installTip" hidden>Keep this app on your phone: open this page in <strong>Chrome</strong> (Android) or <strong>Safari</strong> (iPhone), then tap <strong>Install</strong> or <strong>Add to Home Screen</strong>.</p>
-    <p class="ios-tip" id="iosTip" hidden>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> to install</p>
+    <div class="install-tip" id="installTip" role="status" hidden></div>
 
     <p class="usage-counter" id="usageCounter">Times this app has been used: <span id="usageCount">1,798</span></p>
 
@@ -192,6 +192,8 @@
 
 </div>
 
+<script src="../books/share.js"></script>
+<script src="../books/install-steps.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

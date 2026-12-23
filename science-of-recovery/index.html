@@ -27,11 +27,12 @@ h2{font-size:22px;margin:32px 0 10px;text-align:left}
 p{margin:0 0 16px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin:0 0 12px;padding:10px 16px;border-radius:14px;border:2px solid #f8d791;font-size:21px;line-height:1.2;text-decoration:none;cursor:pointer}
 #play{background:#f8d791;color:#10244f}
-#dl,#home{background:transparent;color:#fff}
+#dl,#home,#share{background:transparent;color:#fff}
 #homeHelp{margin:0 0 16px;padding:14px;border-radius:12px;background:#ffffff1f}
 #homeHelp p:last-child{margin:0}
 #homeHelp a{color:#f8d791;font-weight:600}
 .read{color:#f8d791}
+.share-box a{color:#f8d791;font-weight:600}
 .note{font-size:16px;color:#dbe6f7}
 #player{margin:4px 0 16px}
 audio{display:block;width:100%}
@@ -61,6 +62,7 @@ ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
 <button class="btn" id="home">Put on my home screen</button>
 <div id="homeHelp" role="status" hidden></div>
 <a class="btn" id="dl" href="../audiobooks/audio/science-of-recovery/The-Science-of-Recovery-Brian-Faul-Audiobook.mp3" download="The Science of Recovery - Brian Faul - Audiobook.mp3">Download the audiobook</a>
+<button class="btn" id="share" data-share="The Science of Recovery, a free audiobook by Brian Faul. Listen here:">Share this audiobook</button>
 <p class="note">One file, 90 MB. Best on Wi-Fi. Your place is saved when you listen here.</p>
 <p><a class="read" href="../science-of-recovery-book/">Read the book instead</a></p>
 <h2>Chapters</h2>
@@ -296,6 +298,8 @@ a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Ch
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
 if('mediaSession' in navigator)for(const [k,f] of [['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
 </script>
+<script src="../books/install-steps.js"></script>
 <script src="../books/install.js"></script>
+<script src="../books/share.js"></script>
 </body>
 </html>
