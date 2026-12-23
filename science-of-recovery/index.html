@@ -295,20 +295,7 @@ a.addEventListener('pause',()=>save(true));
 a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Check your internet, then open this page again.'});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
 if('mediaSession' in navigator)for(const [k,f] of [['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
-
-// Home-screen icon: Chrome hands over its install prompt when it is ready to offer it
-let prompt=null;
-const homeHelp=(h)=>{$('homeHelp').innerHTML=h;$('homeHelp').hidden=false};
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('home').hidden=true;
-addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();prompt=e;$('homeHelp').hidden=true});
-addEventListener('appinstalled',()=>{$('home').hidden=true;homeHelp('<p>Done. Look for <b>Science of Recovery</b> on your home screen.</p>')});
-$('home').onclick=async()=>{
-  if(prompt){const p=prompt;prompt=null;p.prompt();await p.userChoice;return}
-  const ua=navigator.userAgent;
-  if(/iPhone|iPad/.test(ua))homeHelp('<p>In Safari, tap the Share button, then <b>Add to Home Screen</b>.</p>');
-  else if(/Android/.test(ua))homeHelp('<p><a href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">Open this page in Chrome</a> and tap <b>Put on my home screen</b> there.</p><p>Already in Chrome? Tap the menu (⋮) at the top, then <b>Add to home screen</b>.</p>');
-  else homeHelp('<p>Open your browser menu and choose <b>Install</b> or <b>Add to home screen</b>.</p>');
-};
 </script>
+<script src="../books/install.js"></script>
 </body>
 </html>
