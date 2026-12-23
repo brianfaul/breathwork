@@ -1,9 +1,11 @@
+// "full" is the whole book as one file, joined from the parts below. If a part changes, join it again under a new name.
 const BOOKS=[
 {
 "id": 1,
 "title": "Service User's Manual to Sobriety",
 "sub": "A practical guide to living recovery, one day at a time",
 "cover": "img/cover1.jpg",
+"full": "audio/full/Service-Users-Manual-to-Sobriety-Audiobook.mp3",
 "about": "A practical, plain-English guide for people in early recovery. Eight short chapters: getting through today, cravings and hard moments, stability, people, shame and slips, meaning and faith, staying well long term, and making your own Lighthouse plan.",
 "ch": [
 {
@@ -63,6 +65,7 @@ const BOOKS=[
 "title": "A Family Guide to Recovery",
 "sub": "Living alongside someone you love as they recover, one day at a time",
 "cover": "img/cover2.jpg",
+"full": "audio/full/A-Family-Guide-to-Recovery-Audiobook.mp3",
 "about": "A practical, plain-English guide for families and friends of people in early recovery: the first weeks, looking after yourself, talking and listening, home, money and limits, rebuilding trust, cravings and slips, children and the wider family, and your family Lighthouse plan.",
 "ch": [
 {
@@ -122,6 +125,7 @@ const BOOKS=[
 "title": "A Light for Each Day",
 "sub": "A daily reader for recovery, one day at a time",
 "cover": "img/cover3.jpg",
+"full": "audio/full/A-Light-for-Each-Day-Audiobook.mp3",
 "about": "365 short readings, one for every day of the year, in twelve monthly themes. Each month is split into two parts, so you can find your day quickly.",
 "ch": [
 {

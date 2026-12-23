@@ -315,7 +315,6 @@ html, body {
 .install-btn .icon { width: 16px; height: 16px; }
 button { touch-action: manipulation; }
 .safety-note { width: 100%; max-width: 420px; margin: 14px auto 0; font-size: 0.78rem; line-height: 1.5; color: var(--ink-dim); text-align: center; }
-.ios-tip { margin-top: 14px; font-size: 0.8rem; color: var(--ink-faint); text-align: center; }
 
 /* ---------- Session screen ---------- */
 .session-screen { justify-content: space-between; padding: max(18px, env(safe-area-inset-top)) 22px 34px; }
@@ -454,4 +453,6 @@ button { touch-action: manipulation; }
 
 .install-btn { margin-top: 16px; padding: 12px 22px; border: 1px solid rgba(255,216,155,0.6); border-radius: 999px; background: rgba(255,216,155,0.12); color: var(--ink); font-size: 1rem; font-weight: 600; justify-content: center; }
 .install-btn .icon { width: 20px; height: 20px; }
-.install-tip { width: 100%; max-width: 420px; margin: 12px auto 0; font-size: 0.8rem; line-height: 1.5; color: var(--ink-dim); text-align: center; }
+.install-tip { width: 100%; max-width: 420px; margin: 12px auto 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink); text-align: center; }
+.install-tip p { margin: 0 0 8px; }
+.share-box a, .install-tip a { color: inherit; font-weight: 600; }

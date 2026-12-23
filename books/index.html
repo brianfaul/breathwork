@@ -27,6 +27,7 @@
     <p class="lead">Three free books for people recovering from addiction, and for the families who love them. Read them here or listen to them.</p>
     <button class="btn" id="home">Put on my home screen</button>
     <div id="homeHelp" role="status" hidden></div>
+    <button class="btn" id="share" data-share="The Lighthouse Recovery Series, three free recovery books by Brian Faul. Read them here:">Share these books</button>
   </div>
 </header>
 <main>
@@ -41,7 +42,7 @@
           <a class="btn gold" href="read.html?book=1" aria-label="Read Service User's Manual to Sobriety">Read</a>
           <a class="btn" href="../audiobooks/#book1" aria-label="Listen to Service User's Manual to Sobriety">Listen</a>
         </div>
-        <p class="more"><a data-book="1" href="pdf/Service-Users-Manual-to-Sobriety.pdf" download>Download the PDF</a> (4.6 MB). Audiobook: about 2 hours.</p>
+        <p class="more"><a data-book="1" href="pdf/Service-Users-Manual-to-Sobriety.pdf" download>Download the PDF</a> (4.6 MB)<br><a href="../audiobooks/audio/full/Service-Users-Manual-to-Sobriety-Audiobook.mp3" download>Download the audiobook</a> (35 MB, about 2 hours)</p>
       </div>
     </article>
     <article class="book">
@@ -54,7 +55,7 @@
           <a class="btn gold" href="read.html?book=2" aria-label="Read A Family Guide to Recovery">Read</a>
           <a class="btn" href="../audiobooks/#book2" aria-label="Listen to A Family Guide to Recovery">Listen</a>
         </div>
-        <p class="more"><a data-book="2" href="pdf/A-Family-Guide-to-Recovery.pdf" download>Download the PDF</a> (4.4 MB). Audiobook: about 1 hour 45 minutes.</p>
+        <p class="more"><a data-book="2" href="pdf/A-Family-Guide-to-Recovery.pdf" download>Download the PDF</a> (4.4 MB)<br><a href="../audiobooks/audio/full/A-Family-Guide-to-Recovery-Audiobook.mp3" download>Download the audiobook</a> (31 MB, about 1 hour 45 minutes)</p>
       </div>
     </article>
     <article class="book">
@@ -67,7 +68,7 @@
           <a class="btn gold" href="read.html?book=3" aria-label="Read A Light for Each Day">Read</a>
           <a class="btn" href="../audiobooks/#book3" aria-label="Listen to A Light for Each Day">Listen</a>
         </div>
-        <p class="more"><a data-book="3" href="pdf/A-Light-for-Each-Day.pdf" download>Download the PDF</a> (1.5 MB). Audiobook: nearly 4 hours.</p>
+        <p class="more"><a data-book="3" href="pdf/A-Light-for-Each-Day.pdf" download>Download the PDF</a> (1.5 MB)<br><a href="../audiobooks/audio/full/A-Light-for-Each-Day-Audiobook.mp3" download>Download the audiobook</a> (70 MB, nearly 4 hours)</p>
       </div>
     </article>
   </section>
@@ -103,6 +104,8 @@ document.querySelectorAll('a[data-book]').forEach(function (a) {
   a.href = BOOK_FILES[a.dataset.book].file + '?v=' + BOOKS_VERSION;
 });
 </script>
-<script src="install.js"></script>
+<script src="share.js"></script>
+<script src="install-steps.js"></script>
+<script src="install.js" data-offline></script>
 </body>
 </html>

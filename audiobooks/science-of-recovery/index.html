@@ -25,8 +25,9 @@ h2{font-size:22px;margin:32px 0 10px;text-align:left}
 p{margin:0 0 16px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin:0 0 12px;padding:10px 16px;border-radius:14px;border:2px solid #f8d791;font-size:21px;line-height:1.2;text-decoration:none;cursor:pointer}
 #play{background:#f8d791;color:#10244f}
-#dl{background:transparent;color:#fff}
+#dl,#share{background:transparent;color:#fff}
 .home{color:#f8d791}
+.share-box a{color:#f8d791;font-weight:600}
 .note{font-size:16px;color:#dbe6f7}
 #player{margin:4px 0 16px}
 audio{display:block;width:100%}
@@ -54,6 +55,7 @@ ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
   <div class="skips"><button id="back">Back 15 seconds</button><button id="fwd">Forward 30 seconds</button></div>
 </div>
 <a class="btn" id="dl" href="../audio/science-of-recovery/The-Science-of-Recovery-Brian-Faul-Audiobook.mp3" download="The Science of Recovery - Brian Faul - Audiobook.mp3">Download the audiobook</a>
+<button class="btn" id="share" data-share="The Science of Recovery, a free audiobook by Brian Faul. Listen here:">Share this audiobook</button>
 <p class="note">One file, 90 MB. Best on Wi-Fi. Your place is saved when you listen here.</p>
 <p><a class="home" href="../../science-of-recovery/">Put this book on your home screen</a></p>
 <h2>Chapters</h2>
@@ -289,5 +291,6 @@ a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Ch
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
 if('mediaSession' in navigator)for(const [k,f] of [['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
 </script>
+<script src="../../books/share.js"></script>
 </body>
 </html>

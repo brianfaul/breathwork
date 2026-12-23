@@ -374,7 +374,7 @@ const els = {
   customEditor: byId('customEditor'),
   soundToggle: byId('soundToggle'), hapticsToggle: byId('hapticsToggle'), voiceToggle: byId('voiceToggle'),
   voiceTestBtn: byId('voiceTestBtn'),
-  beginBtn: byId('beginBtn'), installBtn: byId('installBtn'), iosTip: byId('iosTip'),
+  beginBtn: byId('beginBtn'), installBtn: byId('installBtn'),
   stopBtn: byId('stopBtn'), pauseBtn: byId('pauseBtn'), sessionSoundBtn: byId('sessionSoundBtn'),
   sessionTimer: byId('sessionTimer'), ring: byId('ringProgress'), phaseLabel: byId('phaseLabel'),
   phaseCount: byId('phaseCount'), cycleCount: byId('cycleCount'), liveRegion: byId('liveRegion'),
@@ -676,27 +676,31 @@ function tick(now) {
 
 /* ---------------- PWA install ---------------- */
 let deferredPrompt = null;
+const installTip = byId('installTip');
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+// On a slow connection this file can run with an older saved page, so don't count on the newer parts
+const steps = window.installSteps || { button: 'Put on my home screen', device: 'phone', phone: true, html: '<p>Open your browser menu and choose <b>Add to Home Screen</b> or <b>Install</b>.</p>' };
+const installLabel = byId('installLabel');
+if (installLabel) installLabel.textContent = steps.button;
+els.installBtn.hidden = !!isStandalone;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  els.installBtn.hidden = false;
+  installTip.hidden = true;
 });
 els.installBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
+  // Without the browser's own prompt (iPhone, for one), show the steps for this device
+  if (!deferredPrompt) { installTip.innerHTML = steps.html; installTip.hidden = false; return; }
+  const offer = deferredPrompt;
   deferredPrompt = null;
-  els.installBtn.hidden = true;
+  offer.prompt();
+  await offer.userChoice;
 });
-window.addEventListener('appinstalled', () => { els.installBtn.hidden = true; const t = document.getElementById('installTip'); if (t) t.hidden = true; });
-
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-const installTip = document.getElementById('installTip');
-if (installTip && !isStandalone) installTip.hidden = false;
-if (isIOS && !isStandalone && !store.get('iosTipDismissed', false)) {
-  els.iosTip.hidden = false;
-}
+window.addEventListener('appinstalled', () => {
+  els.installBtn.hidden = true;
+  installTip.innerHTML = '<p>Done. Look for the new icon. The app works without internet too.</p>';
+  installTip.hidden = false;
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
