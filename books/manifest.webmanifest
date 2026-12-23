@@ -1,0 +1,31 @@
+{
+  "name": "Lighthouse Books",
+  "short_name": "Lighthouse Books",
+  "description": "The three books of The Lighthouse Recovery Series by Brian Faul, to read.",
+  "id": "/breathwork/books/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070c1c",
+  "theme_color": "#070c1c",
+  "icons": [
+    {
+      "src": "img/app192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

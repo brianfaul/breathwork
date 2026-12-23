@@ -1,0 +1,31 @@
+{
+  "name": "The Science of Recovery: the book",
+  "short_name": "Recovery Book",
+  "description": "Read The Science of Recovery by Brian Faul.",
+  "id": "/breathwork/science-of-recovery-book/",
+  "start_url": "read.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2557",
+  "theme_color": "#0f2557",
+  "icons": [
+    {
+      "src": "img/app192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
