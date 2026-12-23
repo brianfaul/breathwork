@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Science of Addiction, Trauma and Recovery · Audiobook</title>
+<meta name="description" content="The whole audiobook of The Science of Addiction, Trauma and Recovery by Brian Faul, in one file. Listen here or download it.">
+<meta name="theme-color" content="#05365c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon192.png">
+<link rel="apple-touch-icon" href="img/icon192.png">
+<meta property="og:title" content="The Science of Addiction, Trauma and Recovery · Audiobook">
+<meta property="og:description" content="The whole audiobook by Brian Faul, in one file. Listen here or download it.">
+<meta property="og:image" content="https://brianfaul.github.io/breathwork/science-of-addiction-book/cover.jpg">
+<meta property="og:url" content="https://brianfaul.github.io/breathwork/science-of-addiction-audiobook/">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Fraunces;src:url(../fonts/Fraunces-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05365c linear-gradient(#05365c,#0a5190) fixed;color:#fff;font:18px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 18px 48px;text-align:center}
+.cover{display:block;height:min(44vh,440px);width:auto;max-width:100%;margin:0 auto 18px;border-radius:6px;box-shadow:0 12px 36px #0007}
+h1,h2,.btn{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:28px;line-height:1.15;margin:0 0 4px}
+h2{font-size:22px;margin:32px 0 10px;text-align:left}
+p{margin:0 0 16px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin:0 0 12px;padding:10px 16px;border-radius:14px;border:2px solid #f8d791;font-size:21px;line-height:1.2;text-decoration:none;cursor:pointer}
+#play{background:#f8d791;color:#10244f}
+#dl,#home,#share{background:transparent;color:#fff}
+#homeHelp{margin:0 0 16px;padding:14px;border-radius:12px;background:#ffffff1f}
+#homeHelp p:last-child{margin:0}
+#homeHelp a{color:#f8d791;font-weight:600}
+.read{color:#f8d791}
+.share-box a{color:#f8d791;font-weight:600}
+.note{font-size:16px;color:#dbe6f7}
+#player{margin:4px 0 16px}
+audio{display:block;width:100%}
+#now{font-size:16px;margin:0 0 8px}
+.skips{display:flex;gap:10px;margin-top:10px}
+.skips button{flex:1;min-height:48px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+ol{list-style:none;margin:0;padding:0;text-align:left}
+ol button{display:flex;gap:12px;justify-content:space-between;width:100%;min-height:48px;padding:11px 10px;border:0;border-top:1px solid #ffffff33;background:none;color:#fff;font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer}
+ol button.on{background:#ffffff26;font-weight:600}
+ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.foot{margin-top:28px;font-size:15px;color:#dbe6f7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="cover" src="../science-of-addiction-book/cover.jpg" width="720" height="1022" alt="Book cover of The Science of Addiction, Trauma and Recovery by Brian Faul">
+<h1>The Science of Addiction, Trauma and Recovery</h1>
+<p>The whole audiobook, by Brian Faul.<br>5 hours</p>
+<button class="btn" id="play">Listen now</button>
+<div id="player" hidden>
+  <p id="now" role="status"></p>
+  <audio id="a" controls preload="none" src="../audiobooks/audio/science-of-addiction/The-Science-of-Addiction-Trauma-and-Recovery-Brian-Faul-Audiobook.mp3"></audio>
+  <div class="skips"><button id="back">Back 15 seconds</button><button id="fwd">Forward 30 seconds</button></div>
+</div>
+<button class="btn" id="home">Put on my home screen</button>
+<div id="homeHelp" role="status" hidden></div>
+<a class="btn" id="dl" href="../audiobooks/audio/science-of-addiction/The-Science-of-Addiction-Trauma-and-Recovery-Brian-Faul-Audiobook.mp3" download="The Science of Addiction, Trauma and Recovery - Brian Faul - Audiobook.mp3">Download the audiobook</a>
+<button class="btn" id="share" data-share="The Science of Addiction, Trauma and Recovery, a free audiobook by Brian Faul. Listen here:">Share this audiobook</button>
+<p class="note">One file, 90 MB. Best on Wi-Fi. Your place is saved when you listen here.</p>
+<p><a class="read" href="../science-of-addiction-book/">Read the book instead</a></p>
+<h2>Chapters</h2>
+<ol id="list"></ol>
+<p class="foot">Read by Emma, a computer voice.<br>© Brian Faul 2026</p>
+</main>
+<script>
+const CH=[
+{
+"t": "Opening",
+"s": 0.0
+},
+{
+"t": "Important, please read",
+"s": 15.5
+},
+{
+"t": "Dedication",
+"s": 87.6
+},
+{
+"t": "Foreword",
+"s": 112.8
+},
+{
+"t": "Before we begin",
+"s": 423.8
+},
+{
+"t": "Chapter 1: Welcome — Why This Book Exists",
+"s": 535.2
+},
+{
+"t": "Chapter 2: Who This Book Is For, and How to Use It",
+"s": 788.9
+},
+{
+"t": "Chapter 3: Reading the Brain Science Without a Science Background",
+"s": 972.4
+},
+{
+"t": "Chapter 4: The Heart of This Book — A Map of the Journey",
+"s": 1151.7
+},
+{
+"t": "Chapter 5: A Simple Tour of the Brain",
+"s": 1308.8
+},
+{
+"t": "Chapter 6: Neurons — The Messengers",
+"s": 1656.0
+},
+{
+"t": "Chapter 7: Neurotransmitters and the Synapse — How Brain Cells Talk",
+"s": 1934.8
+},
+{
+"t": "Chapter 8: Dopamine and the Reward System",
+"s": 2293.8
+},
+{
+"t": "Chapter 9: The Reward Pathway in Detail",
+"s": 2660.5
+},
+{
+"t": "Chapter 10: The Prefrontal Cortex — The Brain's Brakes",
+"s": 3028.4
+},
+{
+"t": "Chapter 11: The Amygdala — Fear, Stress, and Craving",
+"s": 3355.0
+},
+{
+"t": "Chapter 12: The Habenula — The \"Disappointment\" Centre and Relapse",
+"s": 3782.3
+},
+{
+"t": "Chapter 13: The Hippocampus, Insula, and the Memory of Using",
+"s": 4162.0
+},
+{
+"t": "Chapter 14: The Three Stages of the Addiction Cycle",
+"s": 4550.3
+},
+{
+"t": "Chapter 15: How Substances Hijack the Brain",
+"s": 4943.0
+},
+{
+"t": "Chapter 16: Tolerance, Dependence, and Withdrawal",
+"s": 5385.4
+},
+{
+"t": "Chapter 17: What Changes in a Brain Over Time",
+"s": 5868.8
+},
+{
+"t": "Chapter 18: Heroin and the Opioids",
+"s": 6269.8
+},
+{
+"t": "Chapter 19: Crystal Meth and the Stimulants",
+"s": 7021.9
+},
+{
+"t": "Chapter 20: Alcohol",
+"s": 7581.2
+},
+{
+"t": "Chapter 21: Tobacco and Nicotine",
+"s": 8189.8
+},
+{
+"t": "Chapter 22: Effects on the Body — Beyond the Brain",
+"s": 8642.2
+},
+{
+"t": "Chapter 23: Gambling and Behavioural Addictions",
+"s": 9029.4
+},
+{
+"t": "Chapter 24: What Trauma Does to the Nervous System",
+"s": 9485.0
+},
+{
+"t": "Chapter 25: Adverse Childhood Experiences and the Path to Addiction",
+"s": 9983.8
+},
+{
+"t": "Chapter 26: Homelessness, Survival, and the Streets",
+"s": 10517.8
+},
+{
+"t": "Chapter 27: The Autonomic Nervous System — Fight, Flight, Freeze, and Rest",
+"s": 11036.0
+},
+{
+"t": "Chapter 28: The Vagus Nerve — The Body's Calming Highway",
+"s": 11410.2
+},
+{
+"t": "Chapter 29: Polyvagal Theory in Plain Language",
+"s": 11815.3
+},
+{
+"t": "Chapter 30: Top-Down and Bottom-Up — How Brain and Body Heal Each Other",
+"s": 12248.1
+},
+{
+"t": "Chapter 31: Why the Body Holds Addiction and Trauma",
+"s": 12655.5
+},
+{
+"t": "Chapter 32: Getting Started — Safety, Grounding, and the Resting State",
+"s": 12992.5
+},
+{
+"t": "Chapter 33: Breathwork — The Fastest Way to Reach the Nervous System",
+"s": 13450.1
+},
+{
+"t": "Chapter 34: Movement Practices — Gentle Movements for Regulation",
+"s": 13985.9
+},
+{
+"t": "Chapter 35: Touch, Sound, and Self-Soothing",
+"s": 14416.9
+},
+{
+"t": "Chapter 36: Practices for Acute Craving and Distress",
+"s": 14809.6
+},
+{
+"t": "Chapter 37: Building a Daily Somatic Routine",
+"s": 15171.6
+},
+{
+"t": "Chapter 38: Teaching These Practices to Clients",
+"s": 15531.4
+},
+{
+"t": "Chapter 39: What Recovery Actually Looks Like",
+"s": 16376.7
+},
+{
+"t": "Chapter 40: Relapse Without Shame",
+"s": 16840.6
+},
+{
+"t": "Chapter 41: Building a Life Worth Staying Sober For",
+"s": 17293.3
+},
+{
+"t": "Resources",
+"s": 17730.8
+},
+{
+"t": "Acknowledgements and influences",
+"s": 17910.1
+},
+{
+"t": "Closing",
+"s": 18041.2
+}
+];
+const $=(id)=>document.getElementById(id), a=$('a'), KEY='addiction-audiobook-place-v1';
+let place=0, pending=null, lastSave=0, now=-1;
+try{place=parseFloat(localStorage.getItem(KEY))||0}catch(e){}
+const fmt=(s)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const at=(t)=>{let k=0;CH.forEach((c,i)=>{if(t>=c.s-0.3)k=i});return k};
+
+CH.forEach((c)=>{
+  const li=document.createElement('li'), b=document.createElement('button'), t=document.createElement('span');
+  b.textContent=c.t; t.textContent=fmt(c.s); b.append(t);
+  b.onclick=()=>start(c.s);
+  li.append(b); $('list').append(li); c.b=b;
+});
+// Move to a time, waiting until the file is open if it has only just been asked for
+function start(t){
+  $('player').hidden=false; $('play').hidden=true;
+  if(a.readyState>0)a.currentTime=t; else pending=t;
+  a.play().catch(()=>{});
+}
+function mark(){
+  const k=at(pending!=null?pending:a.currentTime);
+  if(k===now)return;
+  now=k; $('now').textContent=CH[k].t;
+  CH.forEach((c,i)=>c.b.classList.toggle('on',i===k));
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:CH[k].t,artist:'Brian Faul',album:'The Science of Addiction, Trauma and Recovery',artwork:[{src:new URL('../science-of-addiction-book/cover.jpg',location.href).href,type:'image/jpeg'}]});
+}
+function save(force){
+  if(pending!=null||!a.currentTime)return;
+  const n=Date.now(); if(!force&&n-lastSave<4000)return;
+  lastSave=n; try{localStorage.setItem(KEY,a.ended?0:a.currentTime)}catch(e){}
+}
+if(place>10)$('play').textContent='Carry on listening';
+$('play').onclick=()=>start(place>10?place-3:0);
+$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-15)};
+$('fwd').onclick=()=>{a.currentTime=Math.min((a.duration||1e9)-1,a.currentTime+30)};
+a.addEventListener('loadedmetadata',()=>{if(pending!=null){const t=pending;pending=null;a.currentTime=t}});
+a.addEventListener('play',mark);
+a.addEventListener('timeupdate',()=>{mark();save(false)});
+a.addEventListener('pause',()=>save(true));
+a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Check your internet, then open this page again.'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
+if('mediaSession' in navigator)for(const [k,f] of [['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
+</script>
+<script src="../books/install-steps.js"></script>
+<script src="../books/install.js"></script>
+<script src="../books/share.js"></script>
+</body>
+</html>
