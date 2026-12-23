@@ -6,5 +6,7 @@ window.BOOK_FILES = {
   2: { title: 'A Family Guide to Recovery', file: 'pdf/A-Family-Guide-to-Recovery.pdf' },
   3: { title: 'A Light for Each Day', file: 'pdf/A-Light-for-Each-Day.pdf' },
   // Book 1 with the space for the foreword. Not linked from the page: read.html?book=foreword&page=5
-  foreword: { title: "Service User's Manual to Sobriety", file: 'pdf/Service-Users-Manual-to-Sobriety-foreword-copy.pdf' }
+  foreword: { title: "Service User's Manual to Sobriety", file: 'pdf/Service-Users-Manual-to-Sobriety-foreword-copy.pdf' },
+  // Has its own pages in /science-of-recovery-book/. Its printed page numbers count the cover.
+  recovery: { title: 'The Science of Recovery', file: '../science-of-recovery-book/The-Science-of-Recovery.pdf', behind: 0 }
 };

@@ -1,10 +1,13 @@
 const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-const id = query.get('book');
-const startAt = (parseInt(query.get('page'), 10) || 0) + 1;
+const id = window.BOOK_ID || query.get('book');
 const book = BOOK_FILES[id] || BOOK_FILES[1];
+// How far the number printed on a page is behind its place in the file. In most books the front cover is not numbered.
+const behind = book.behind ?? 1;
+const startAt = query.has('page') ? (parseInt(query.get('page'), 10) || 0) + behind : 1;
 const key = 'lh-read-' + (BOOK_FILES[id] ? id : 1);
-const url = book.file + '?v=' + BOOKS_VERSION;
+const here = (p) => new URL(p, import.meta.url).href;
+const url = here(book.file) + '?v=' + BOOKS_VERSION;
 const host = $('pages');
 
 document.title = book.title;
@@ -22,8 +25,8 @@ function fail() {
 
 try {
   const pdfjs = await import('./vendor/pdf.min.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.mjs', location.href).href;
-  const task = pdfjs.getDocument({ url, standardFontDataUrl: new URL('vendor/standard_fonts/', location.href).href, isEvalSupported: false });
+  pdfjs.GlobalWorkerOptions.workerSrc = here('vendor/pdf.worker.min.mjs');
+  const task = pdfjs.getDocument({ url, standardFontDataUrl: here('vendor/standard_fonts/'), isEvalSupported: false });
   task.onProgress = ({ loaded, total }) => {
     if (total && !host.children.length) $('msg').textContent = 'Opening the book… ' + Math.min(100, Math.round(100 * loaded / total)) + '%';
   };
@@ -45,8 +48,7 @@ async function show(pdf) {
   }
   $('msg').textContent = '';
   $('foot').hidden = false;
-  // The front cover is not numbered, so the number printed on a page is one less than its place in the file.
-  $('of').textContent = 'of ' + (total - 2);
+  $('of').textContent = 'of ' + (total - 1 - behind); // the back cover is not numbered
 
   const live = new Map();
   async function draw(d) {
@@ -62,7 +64,7 @@ async function show(pdf) {
     c.width = Math.floor(vp.width);
     c.height = Math.floor(vp.height);
     c.setAttribute('role', 'img');
-    c.setAttribute('aria-label', page.pageNumber === 1 ? 'Front cover' : 'Page ' + (page.pageNumber - 1));
+    c.setAttribute('aria-label', page.pageNumber === 1 ? 'Front cover' : 'Page ' + (page.pageNumber - behind));
     job.task = page.render({ canvasContext: c.getContext('2d'), viewport: vp });
     try { await job.task.promise; } catch { return; }
     if (live.get(d) === job) d.replaceChildren(c);
@@ -84,7 +86,7 @@ async function show(pdf) {
     mark();
   }
   function mark() {
-    if (document.activeElement !== $('num')) $('num').value = cur === 1 ? 'Cover' : cur === total ? 'End' : cur - 1;
+    if (document.activeElement !== $('num')) $('num').value = cur === 1 ? 'Cover' : cur === total ? 'End' : cur - behind;
     $('prev').disabled = cur === 1;
     $('next').disabled = cur === total;
     store.set(cur);
@@ -118,6 +120,6 @@ async function show(pdf) {
     e.preventDefault();
     const n = parseInt($('num').value, 10);
     $('num').blur();
-    if (n > 0) goTo(n + 1);
+    if (n > 0) goTo(n + behind);
   };
 }

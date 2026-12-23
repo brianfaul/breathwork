@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Science of Recovery</title>
+<meta name="theme-color" content="#070c1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/app192.png">
+<link rel="stylesheet" href="../books/read.css">
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="./">About</a>
+  <h1 id="title"></h1>
+  <a class="dl" id="dl" download>Download</a>
+</header>
+<div id="msg" role="status">Opening the book…</div>
+<main id="pages"></main>
+<nav class="foot" id="foot" hidden aria-label="Pages">
+  <button id="prev">Back</button>
+  <form id="go"><label for="num">Page</label><input id="num" type="text" inputmode="numeric" autocomplete="off"><span id="of"></span></form>
+  <button id="next">Next</button>
+</nav>
+<script src="../books/version.js"></script>
+<script>window.BOOK_ID = 'recovery';</script>
+<script type="module" src="../books/read.js"></script>
+</body>
+</html>
