@@ -1,0 +1,31 @@
+{
+  "name": "Integrated Behavioural Change Training Manual",
+  "short_name": "Training Manual",
+  "description": "Read the Integrated Behavioural Change Training Manual by Brian Faul.",
+  "id": "/breathwork/training-manual/",
+  "start_url": "read.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05365c",
+  "theme_color": "#05365c",
+  "icons": [
+    {
+      "src": "img/app192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
