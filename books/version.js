@@ -10,5 +10,7 @@ window.BOOK_FILES = {
   // Has its own pages in /science-of-recovery-book/. Its printed page numbers count the cover.
   recovery: { title: 'The Science of Recovery', file: '../science-of-recovery-book/The-Science-of-Recovery.pdf', behind: 0 },
   // Has its own pages in /science-of-addiction-book/. Page 1 is the 15th page of the file; the pages before it are numbered i, ii, iii, starting at the 3rd.
-  addiction: { title: 'The Science of Addiction, Trauma and Recovery', file: '../science-of-addiction-book/The-Science-of-Addiction-Trauma-and-Recovery.pdf', behind: 14, romanBehind: 2 }
+  addiction: { title: 'The Science of Addiction, Trauma and Recovery', file: '../science-of-addiction-book/The-Science-of-Addiction-Trauma-and-Recovery.pdf', behind: 14, romanBehind: 2 },
+  // Has its own pages in /the-map-i-never-had/. The public edition: only its page 2 differs from the private one. Its page numbers count the cover.
+  map: { title: 'The Map I Never Had', file: '../the-map-i-never-had/The-Map-I-Never-Had.pdf', behind: 0 }
 };

@@ -1,0 +1,31 @@
+{
+  "name": "The Map I Never Had: the book",
+  "short_name": "The Map",
+  "description": "Read The Map I Never Had by Brian Faul.",
+  "id": "/breathwork/the-map-i-never-had/",
+  "start_url": "read.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f3470",
+  "theme_color": "#1f3470",
+  "icons": [
+    {
+      "src": "img/app192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
