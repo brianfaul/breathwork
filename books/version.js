@@ -1,6 +1,6 @@
 // Change this date whenever a PDF in /pdf/ is replaced, so every phone fetches the new copy.
 // Keep the PDF file names the same: the page links never change.
-window.BOOKS_VERSION = '2026-12-22';
+window.BOOKS_VERSION = '2026-12-23';
 window.BOOK_FILES = {
   1: { title: "Service User's Manual to Sobriety", file: 'pdf/Service-Users-Manual-to-Sobriety.pdf' },
   2: { title: 'A Family Guide to Recovery', file: 'pdf/A-Family-Guide-to-Recovery.pdf' },
