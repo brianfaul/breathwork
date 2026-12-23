@@ -4,6 +4,9 @@ const id = window.BOOK_ID || query.get('book');
 const book = BOOK_FILES[id] || BOOK_FILES[1];
 // How far the number printed on a page is behind its place in the file. In most books the front cover is not numbered.
 const behind = book.behind ?? 1;
+// The number printed on a page: i, ii, iii in front of page 1 where the book has them.
+const ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'];
+const printed = (n) => (n > behind ? n - behind : ROMAN[n - book.romanBehind] || '');
 const startAt = query.has('page') ? (parseInt(query.get('page'), 10) || 0) + behind : 1;
 const key = 'lh-read-' + (BOOK_FILES[id] ? id : 1);
 const here = (p) => new URL(p, import.meta.url).href;
@@ -64,7 +67,7 @@ async function show(pdf) {
     c.width = Math.floor(vp.width);
     c.height = Math.floor(vp.height);
     c.setAttribute('role', 'img');
-    c.setAttribute('aria-label', page.pageNumber === 1 ? 'Front cover' : 'Page ' + (page.pageNumber - behind));
+    c.setAttribute('aria-label', page.pageNumber === 1 ? 'Front cover' : 'Page ' + printed(page.pageNumber));
     job.task = page.render({ canvasContext: c.getContext('2d'), viewport: vp });
     try { await job.task.promise; } catch { return; }
     if (live.get(d) === job) d.replaceChildren(c);
@@ -86,7 +89,7 @@ async function show(pdf) {
     mark();
   }
   function mark() {
-    if (document.activeElement !== $('num')) $('num').value = cur === 1 ? 'Cover' : cur === total ? 'End' : cur - behind;
+    if (document.activeElement !== $('num')) $('num').value = cur === 1 ? 'Cover' : cur === total ? 'End' : printed(cur);
     $('prev').disabled = cur === 1;
     $('next').disabled = cur === total;
     store.set(cur);

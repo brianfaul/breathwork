@@ -8,5 +8,7 @@ window.BOOK_FILES = {
   // Book 1 with the space for the foreword. Not linked from the page: read.html?book=foreword&page=5
   foreword: { title: "Service User's Manual to Sobriety", file: 'pdf/Service-Users-Manual-to-Sobriety-foreword-copy.pdf' },
   // Has its own pages in /science-of-recovery-book/. Its printed page numbers count the cover.
-  recovery: { title: 'The Science of Recovery', file: '../science-of-recovery-book/The-Science-of-Recovery.pdf', behind: 0 }
+  recovery: { title: 'The Science of Recovery', file: '../science-of-recovery-book/The-Science-of-Recovery.pdf', behind: 0 },
+  // Has its own pages in /science-of-addiction-book/. Page 1 is the 15th page of the file; the pages before it are numbered i, ii, iii, starting at the 3rd.
+  addiction: { title: 'The Science of Addiction, Trauma and Recovery', file: '../science-of-addiction-book/The-Science-of-Addiction-Trauma-and-Recovery.pdf', behind: 14, romanBehind: 2 }
 };
