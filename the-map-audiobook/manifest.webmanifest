@@ -1,0 +1,32 @@
+{
+  "name": "The Map I Never Had Audiobook",
+  "short_name": "Map Audiobook",
+  "description": "The whole audiobook of The Map I Never Had by Brian Faul.",
+  "id": "/breathwork/the-map-audiobook/",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f3470",
+  "theme_color": "#1f3470",
+  "icons": [
+    {
+      "src": "img/icon192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
