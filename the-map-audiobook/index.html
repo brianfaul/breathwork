@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Map I Never Had · Audiobook</title>
+<meta name="description" content="The whole audiobook of The Map I Never Had by Brian Faul, in one file. Listen here or download it.">
+<meta name="theme-color" content="#1f3470">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon192.png">
+<link rel="apple-touch-icon" href="img/icon192.png">
+<meta property="og:title" content="The Map I Never Had · Audiobook">
+<meta property="og:description" content="The whole audiobook by Brian Faul, in one file. Listen here or download it.">
+<meta property="og:image" content="https://brianfaul.github.io/breathwork/the-map-i-never-had/cover.jpg">
+<meta property="og:url" content="https://brianfaul.github.io/breathwork/the-map-audiobook/">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Fraunces;src:url(../fonts/Fraunces-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1f3470 linear-gradient(#1f3470,#6b4a86) fixed;color:#fff;font:18px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 18px 48px;text-align:center}
+.cover{display:block;height:min(44vh,440px);width:auto;max-width:100%;margin:0 auto 18px;border-radius:6px;box-shadow:0 12px 36px #0007}
+h1,h2,.btn{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:28px;line-height:1.15;margin:0 0 4px}
+h2{font-size:22px;margin:32px 0 10px;text-align:left}
+p{margin:0 0 16px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin:0 0 12px;padding:10px 16px;border-radius:14px;border:2px solid #f8d791;font-size:21px;line-height:1.2;text-decoration:none;cursor:pointer}
+#play{background:#f8d791;color:#10244f}
+#dl,#home,#share{background:transparent;color:#fff}
+#homeHelp{margin:0 0 16px;padding:14px;border-radius:12px;background:#ffffff1f}
+#homeHelp p:last-child{margin:0}
+#homeHelp a{color:#f8d791;font-weight:600}
+.read{color:#f8d791}
+.share-box a{color:#f8d791;font-weight:600}
+.note{font-size:16px;color:#dbe6f7}
+#player{margin:4px 0 16px}
+#seek{display:block;width:100%;height:32px;margin:0;accent-color:#f8d791}
+.times{display:flex;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums;color:#dbe6f7;margin:0 0 10px}
+#pp{background:#f8d791;color:#10244f;margin-bottom:0}
+#now{font-size:16px;margin:0 0 8px}
+.skips{display:flex;gap:10px;margin-top:10px}
+.skips button{flex:1;min-height:48px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+ol{list-style:none;margin:0;padding:0;text-align:left}
+ol button{display:flex;gap:12px;justify-content:space-between;width:100%;min-height:48px;padding:11px 10px;border:0;border-top:1px solid #ffffff33;background:none;color:#fff;font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer}
+ol button.on{background:#ffffff26;font-weight:600}
+ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.foot{margin-top:28px;font-size:15px;color:#dbe6f7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="cover" src="../the-map-i-never-had/cover.jpg" width="720" height="1019" alt="Book cover of The Map I Never Had by Brian Faul">
+<h1>The Map I Never Had</h1>
+<p>The whole audiobook, by Brian Faul.<br>About 16 hours</p>
+<button class="btn" id="play">Listen now</button>
+<div id="player" hidden>
+  <p id="now" role="status"></p>
+  <audio id="a" preload="none"></audio>
+  <input id="seek" type="range" min="0" step="1" value="0" aria-label="Place in the audiobook">
+  <div class="times"><span id="cur">0:00:00</span><span id="tot"></span></div>
+  <button class="btn" id="pp">Pause</button>
+  <div class="skips"><button id="back">Back 15 seconds</button><button id="fwd">Forward 30 seconds</button></div>
+</div>
+<button class="btn" id="home">Put on my home screen</button>
+<div id="homeHelp" role="status" hidden></div>
+<button class="btn" id="dl">Download the audiobook</button>
+<p id="dlmsg" class="note" role="status" hidden></p>
+<button class="btn" id="share" data-share="The Map I Never Had, a free audiobook by Brian Faul. Listen here:">Share this audiobook</button>
+<p class="note">The download is one file, 295 MB. Best on Wi-Fi. Your place is saved when you listen here.</p>
+<p><a class="read" href="../the-map-i-never-had/">Read the book instead</a></p>
+<h2>Chapters</h2>
+<ol id="list"></ol>
+<p class="foot">Read by Emma, a computer voice.<br>© Brian Faul 2026</p>
+</main>
+<script>
+const CH=[
+{
+"t": "Opening",
+"s": 0.0
+},
+{
+"t": "Before you start",
+"s": 30.4
+},
+{
+"t": "Where to start",
+"s": 151.2
+},
+{
+"t": "In a crisis: start here",
+"s": 217.7
+},
+{
+"t": "About this book and how to use it",
+"s": 373.3
+},
+{
+"t": "Facilitating from this book: a quick start",
+"s": 499.5
+},
+{
+"t": "Chapter 1: Who We Are and Why We Do This Work",
+"s": 591.8
+},
+{
+"t": "Chapter 2: The Law, Policy and Your Scope of Practice",
+"s": 1035.4
+},
+{
+"t": "Chapter 3: Addiction Is Not Only a Brain Problem",
+"s": 1814.6
+},
+{
+"t": "Chapter 4: Genes and Vulnerability",
+"s": 2344.2
+},
+{
+"t": "Chapter 5: A Simple Tour of the Brain",
+"s": 2723.0
+},
+{
+"t": "Chapter 6: Neurons and Neurotransmitters",
+"s": 3471.1
+},
+{
+"t": "Chapter 7: Dopamine and the Reward Pathway",
+"s": 4082.6
+},
+{
+"t": "Chapter 8: The Brakes, the Alarm and the Memory of Using",
+"s": 4796.3
+},
+{
+"t": "Chapter 9: The Addiction Cycle",
+"s": 6159.1
+},
+{
+"t": "Chapter 10: The Brain Mapped: Every Major Part",
+"s": 7147.3
+},
+{
+"t": "Chapter 11: Neuroplasticity, Sleep and Nutrition",
+"s": 7790.1
+},
+{
+"t": "Chapter 12: How Substances Act on the Brain and Body",
+"s": 8826.0
+},
+{
+"t": "Chapter 13: Opioids and Medication Treatment",
+"s": 11261.2
+},
+{
+"t": "Chapter 14: Crystal Meth and the Stimulants",
+"s": 12370.8
+},
+{
+"t": "Chapter 15: Alcohol",
+"s": 12905.1
+},
+{
+"t": "Chapter 16: Nicotine and Vapes",
+"s": 13391.8
+},
+{
+"t": "Chapter 17: Ecstasy, Ketamine and Mixing Substances",
+"s": 14019.2
+},
+{
+"t": "Chapter 18: The Withdrawal Danger Table and a One-Page Substance Finder",
+"s": 14620.3
+},
+{
+"t": "Chapter 19: The South African Substance Landscape",
+"s": 15378.1
+},
+{
+"t": "Chapter 20: Gambling",
+"s": 16572.1
+},
+{
+"t": "Chapter 21: Food, Sex, Gaming and Work",
+"s": 17824.5
+},
+{
+"t": "Chapter 22: Working with Behavioural Addictions",
+"s": 19707.1
+},
+{
+"t": "Chapter 23: What Trauma Does",
+"s": 20417.2
+},
+{
+"t": "Chapter 24: Childhood Adversity and the Path to Addiction",
+"s": 21527.7
+},
+{
+"t": "Chapter 25: The Window of Tolerance",
+"s": 22749.6
+},
+{
+"t": "Chapter 26: Shame and Guilt",
+"s": 23290.2
+},
+{
+"t": "Chapter 27: Complex Trauma, Dissociation and Grounding",
+"s": 23797.8
+},
+{
+"t": "Chapter 28: Stored Trauma and What Gets Passed Down",
+"s": 24474.8
+},
+{
+"t": "Chapter 29: Grief and Loss",
+"s": 25847.7
+},
+{
+"t": "Chapter 30: Anger",
+"s": 26140.2
+},
+{
+"t": "Chapter 31: Gender-Based Violence and Young People",
+"s": 26504.5
+},
+{
+"t": "Chapter 32: Culture, History and Community Trauma",
+"s": 27009.9
+},
+{
+"t": "Chapter 33: The Family",
+"s": 27818.1
+},
+{
+"t": "Chapter 34: Adolescents and Older Adults",
+"s": 30787.2
+},
+{
+"t": "Chapter 35: People Living on the Streets",
+"s": 31308.8
+},
+{
+"t": "Chapter 36: Rural and Isolated Settings",
+"s": 32691.6
+},
+{
+"t": "Chapter 37: The Autonomic Nervous System and the Vagus Nerve",
+"s": 33335.7
+},
+{
+"t": "Chapter 38: Polyvagal Theory, Top-Down and Bottom-Up",
+"s": 34042.8
+},
+{
+"t": "Chapter 39: Breathwork",
+"s": 35450.5
+},
+{
+"t": "Chapter 40: Grounding, Movement, Touch and a Daily Routine",
+"s": 36698.6
+},
+{
+"t": "Chapter 41: Somatic Experiencing, EMDR, Mindfulness, Creative Expression and Nature",
+"s": 38461.9
+},
+{
+"t": "Chapter 42: Body Scan, Progressive Relaxation, Cold Water and Writing",
+"s": 41434.9
+},
+{
+"t": "Chapter 43: Trauma-Informed Communication",
+"s": 41965.7
+},
+{
+"t": "Chapter 44: Motivational Interviewing in Practice",
+"s": 42614.7
+},
+{
+"t": "Chapter 45: A Session Structure You Can Use",
+"s": 43111.0
+},
+{
+"t": "Chapter 46: CBT and DBT Tools",
+"s": 43514.2
+},
+{
+"t": "Chapter 47: Urge Surfing",
+"s": 44041.0
+},
+{
+"t": "Chapter 48: How Change Happens, Relapse and the Relapse-Prevention Plan",
+"s": 44380.4
+},
+{
+"t": "Chapter 49: Mental Health and Substance Use Together",
+"s": 45147.1
+},
+{
+"t": "Chapter 50: Special Situations and Different Groups",
+"s": 45991.6
+},
+{
+"t": "Chapter 51: Adapting These Practices for the People You Serve",
+"s": 46714.1
+},
+{
+"t": "Chapter 52: What Recovery Looks Like",
+"s": 47243.7
+},
+{
+"t": "Chapter 53: Relapse Without Shame",
+"s": 48195.6
+},
+{
+"t": "Chapter 54: Identity, Purpose and Meaning",
+"s": 49061.9
+},
+{
+"t": "Chapter 55: Mutual Aid in South Africa",
+"s": 50984.9
+},
+{
+"t": "Chapter 56: Recovery Capital",
+"s": 51614.6
+},
+{
+"t": "Chapter 57: Sleep, Food and Movement in Recovery",
+"s": 52071.3
+},
+{
+"t": "Chapter 58: Coaching These Practices with Service Users",
+"s": 52816.3
+},
+{
+"t": "Chapter 59: Group Facilitation",
+"s": 53634.3
+},
+{
+"t": "Chapter 60: Looking After Yourself",
+"s": 54185.6
+},
+{
+"t": "Chapter 62: The Practice Dimensions and Case Management",
+"s": 55009.1
+},
+{
+"t": "Chapter 63: Clinical Supervision",
+"s": 55497.1
+},
+{
+"t": "Chapter 64: Intensive Outpatient Treatment and the Matrix Model",
+"s": 55841.5
+},
+{
+"t": "Chapter 65: Peer Recovery Coaching",
+"s": 56257.7
+},
+{
+"t": "Chapter 66: My Scope of Practice as an ASCHP Wellness Counsellor",
+"s": 56657.3
+},
+{
+"t": "Chapter 67: Substance Use and HIV",
+"s": 57312.9
+},
+{
+"t": "Chapter 68: Substance Use at Work",
+"s": 57750.8
+},
+{
+"t": "Chapter 69: Screening and Brief Intervention in Primary Care",
+"s": 58148.5
+},
+{
+"t": "Where this leaves me",
+"s": 58527.3
+},
+{
+"t": "Acknowledgements and influences",
+"s": 58583.8
+},
+{
+"t": "Referral directory and resources",
+"s": 58715.5
+},
+{
+"t": "Closing",
+"s": 59062.6
+}
+];
+// The book is stored in parts, because one file would be too big for the server. PARTS holds where each part begins, so the player shows one timeline.
+const PARTS=[
+{
+"s": 0.0,
+"f": "The-Map-I-Never-Had-Audiobook-1-1.mp3",
+"skip": 82315,
+"size": 89204995
+},
+{
+"s": 17824.485,
+"f": "The-Map-I-Never-Had-Audiobook-1-2.mp3",
+"skip": 81740,
+"size": 94452500
+},
+{
+"s": 36698.576,
+"f": "The-Map-I-Never-Had-Audiobook-1-3.mp3",
+"skip": 82159,
+"size": 94074919
+},
+{
+"s": 55497.066,
+"f": "The-Map-I-Never-Had-Audiobook-1-4.mp3",
+"skip": 81011,
+"size": 17983211
+}
+], TOTAL=59077.4, DIR='../audiobooks/audio/the-map/', HEAD="The-Map-I-Never-Had-Audiobook-1-start.mp3";
+const $=(id)=>document.getElementById(id), a=$('a'), KEY='map-audiobook-place-v1';
+let place=0, part=-1, pending=null, wanted=false, dragging=false, lastSave=0, now=-1;
+try{place=parseFloat(localStorage.getItem(KEY))||0}catch(e){}
+const fmt=(s)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const last=(list,t)=>{let k=0;list.forEach((c,i)=>{if(t>=c.s)k=i});return k};
+const time=()=>part<0?0:PARTS[part].s+(pending!=null?pending:a.currentTime);
+
+CH.forEach((c)=>{
+  const li=document.createElement('li'), b=document.createElement('button'), t=document.createElement('span');
+  b.textContent=c.t; t.textContent=fmt(c.s); b.append(t);
+  b.onclick=()=>start(c.s);
+  li.append(b); $('list').append(li); c.b=b;
+});
+$('seek').max=Math.floor(TOTAL); $('tot').textContent=fmt(TOTAL);
+// Go to a time in the whole book, opening the part it is in
+function go(t){
+  t=Math.min(Math.max(0,t),TOTAL-1);
+  const p=last(PARTS,t+0.05), x=Math.max(0,t-PARTS[p].s);
+  if(p!==part){part=p;pending=x;a.src=DIR+PARTS[p].f;a.load()}
+  else if(a.readyState>0)a.currentTime=x; else pending=x;
+  if(wanted)play();
+  mark();
+}
+function play(){wanted=true;a.play().catch((e)=>{if(e.name==='NotAllowedError'){wanted=false;$('pp').textContent='Play'}})}
+function start(t){
+  $('player').hidden=false; $('play').hidden=true;
+  wanted=true; go(t);
+}
+function mark(){
+  const t=time(), k=last(CH,t+0.3);
+  if(!dragging){$('seek').value=t;$('cur').textContent=fmt(t)}
+  if(k===now)return;
+  now=k; $('now').textContent=CH[k].t;
+  CH.forEach((c,i)=>c.b.classList.toggle('on',i===k));
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:CH[k].t,artist:'Brian Faul',album:'The Map I Never Had',artwork:[{src:new URL('../the-map-i-never-had/cover.jpg',location.href).href,type:'image/jpeg'}]});
+}
+function save(force){
+  if(part<0||pending!=null)return;
+  const n=Date.now(); if(!force&&n-lastSave<4000)return;
+  lastSave=n; try{localStorage.setItem(KEY,a.ended&&part===PARTS.length-1?0:time())}catch(e){}
+}
+if(place>10)$('play').textContent='Carry on listening';
+$('play').onclick=()=>start(place>10?place-3:0);
+$('pp').onclick=()=>{if(wanted){wanted=false;a.pause()}else if(a.ended)start(0);else play()};
+$('back').onclick=()=>go(time()-15);
+$('fwd').onclick=()=>go(time()+30);
+$('seek').addEventListener('input',()=>{dragging=true;$('cur').textContent=fmt(+$('seek').value)});
+$('seek').addEventListener('change',()=>{dragging=false;go(+$('seek').value)});
+a.addEventListener('loadedmetadata',()=>{if(pending!=null){const t=pending;pending=null;if(t>0)a.currentTime=t}});
+a.addEventListener('play',()=>{wanted=true;$('pp').textContent='Pause';mark()});
+a.addEventListener('pause',()=>{if(a.ended)return;if(pending==null)wanted=false;if(!wanted)$('pp').textContent='Play';save(true)});
+a.addEventListener('timeupdate',()=>{mark();save(false)});
+a.addEventListener('ended',()=>{if(part<PARTS.length-1){wanted=true;go(PARTS[part+1].s)}else{wanted=false;$('pp').textContent='Play';save(true)}});
+a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Check your internet, then open this page again.'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
+// Download: fetch the parts and join them on the device into one file, with the cover and chapters of the whole book in front
+let busy=false;
+$('dl').onclick=async()=>{
+  if(busy)return; busy=true;
+  const msg=$('dlmsg'), all=PARTS.reduce((n,p)=>n+p.size,0); let got=0, shown=-1; msg.hidden=false;
+  const say=()=>{const k=Math.floor(got/all*100);if(k!==shown){shown=k;msg.textContent='Downloading: '+k+'%. Keep this page open.'}};
+  try{
+    const get=async(f)=>{const r=await fetch(DIR+f);if(!r.ok)throw Error(r.status);return r};
+    const out=[await (await get(HEAD)).blob()]; say();
+    for(const p of PARTS){
+      const rd=(await get(p.f)).body.getReader(); let buf=[], n=0, skip=p.skip, sum=0;
+      for(;;){
+        const {done,value}=await rd.read(); if(done)break;
+        got+=value.length; sum+=value.length; say();
+        const v=value.subarray(Math.min(skip,value.length)); skip-=value.length-v.length;
+        buf.push(v); n+=v.length;
+        if(n>8e6){out.push(new Blob(buf));buf=[];n=0}
+      }
+      if(sum!==p.size)throw Error('short');
+      out.push(new Blob(buf));
+    }
+    const u=URL.createObjectURL(new Blob(out,{type:'audio/mpeg'})), l=document.createElement('a');
+    l.href=u; l.download='The Map I Never Had - Brian Faul - Audiobook.mp3'; document.body.append(l); l.click(); l.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),600000);
+    msg.textContent='Done. The audiobook is in your downloads.';
+  }catch(e){msg.textContent='The download stopped. Check your internet and press Download again.'}
+  busy=false;
+};
+if('mediaSession' in navigator)for(const [k,f] of [['play',play],['pause',()=>{wanted=false;a.pause()}],['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
+</script>
+<script src="../books/install-steps.js"></script>
+<script src="../books/install.js"></script>
+<script src="../books/share.js"></script>
+</body>
+</html>
