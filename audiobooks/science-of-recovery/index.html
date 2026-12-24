@@ -29,11 +29,6 @@ p{margin:0 0 16px}
 .home{color:#f8d791}
 .share-box a{color:#f8d791;font-weight:600}
 .note{font-size:16px;color:#dbe6f7}
-#player{margin:4px 0 16px}
-audio{display:block;width:100%}
-#now{font-size:16px;margin:0 0 8px}
-.skips{display:flex;gap:10px;margin-top:10px}
-.skips button{flex:1;min-height:48px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;font-size:16px;cursor:pointer}
 ol{list-style:none;margin:0;padding:0;text-align:left}
 ol button{display:flex;gap:12px;justify-content:space-between;width:100%;min-height:48px;padding:11px 10px;border:0;border-top:1px solid #ffffff33;background:none;color:#fff;font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer}
 ol button.on{background:#ffffff26;font-weight:600}
@@ -42,6 +37,7 @@ ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
 .foot{margin-top:28px;font-size:15px;color:#dbe6f7}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="../../books/audio-player.css">
 </head>
 <body>
 <main>
@@ -49,11 +45,7 @@ ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
 <h1>The Science of Recovery</h1>
 <p>The whole audiobook, by Brian Faul.<br>5 hours</p>
 <button class="btn" id="play">Listen now</button>
-<div id="player" hidden>
-  <p id="now" role="status"></p>
-  <audio id="a" controls preload="none" src="../audio/science-of-recovery/The-Science-of-Recovery-Brian-Faul-Audiobook.mp3"></audio>
-  <div class="skips"><button id="back">Back 15 seconds</button><button id="fwd">Forward 30 seconds</button></div>
-</div>
+<div id="player" hidden></div>
 <a class="btn" id="dl" href="../audio/science-of-recovery/The-Science-of-Recovery-Brian-Faul-Audiobook.mp3" download="The Science of Recovery - Brian Faul - Audiobook.mp3">Download the audiobook</a>
 <button class="btn" id="share" data-share="The Science of Recovery, a free audiobook by Brian Faul. Listen here:">Share this audiobook</button>
 <p class="note">One file, 90 MB. Best on Wi-Fi. Your place is saved when you listen here.</p>
@@ -249,48 +241,10 @@ const CH=[
 "s": 18019.7
 }
 ];
-const $=(id)=>document.getElementById(id), a=$('a'), KEY='sor-audiobook-place-v1';
-let place=0, pending=null, lastSave=0, now=-1;
-try{place=parseFloat(localStorage.getItem(KEY))||0}catch(e){}
-const fmt=(s)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
-const at=(t)=>{let k=0;CH.forEach((c,i)=>{if(t>=c.s-0.3)k=i});return k};
-
-CH.forEach((c)=>{
-  const li=document.createElement('li'), b=document.createElement('button'), t=document.createElement('span');
-  b.textContent=c.t; t.textContent=fmt(c.s); b.append(t);
-  b.onclick=()=>start(c.s);
-  li.append(b); $('list').append(li); c.b=b;
-});
-// Move to a time, waiting until the file is open if it has only just been asked for
-function start(t){
-  $('player').hidden=false; $('play').hidden=true;
-  if(a.readyState>0)a.currentTime=t; else pending=t;
-  a.play().catch(()=>{});
-}
-function mark(){
-  const k=at(pending!=null?pending:a.currentTime);
-  if(k===now)return;
-  now=k; $('now').textContent=CH[k].t;
-  CH.forEach((c,i)=>c.b.classList.toggle('on',i===k));
-  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:CH[k].t,artist:'Brian Faul',album:'The Science of Recovery',artwork:[{src:new URL('cover.jpg',location.href).href,type:'image/jpeg'}]});
-}
-function save(force){
-  if(pending!=null||!a.currentTime)return;
-  const n=Date.now(); if(!force&&n-lastSave<4000)return;
-  lastSave=n; try{localStorage.setItem(KEY,a.ended?0:a.currentTime)}catch(e){}
-}
-if(place>10)$('play').textContent='Carry on listening';
-$('play').onclick=()=>start(place>10?place-3:0);
-$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-15)};
-$('fwd').onclick=()=>{a.currentTime=Math.min((a.duration||1e9)-1,a.currentTime+30)};
-a.addEventListener('loadedmetadata',()=>{if(pending!=null){const t=pending;pending=null;a.currentTime=t}});
-a.addEventListener('play',mark);
-a.addEventListener('timeupdate',()=>{mark();save(false)});
-a.addEventListener('pause',()=>save(true));
-a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Check your internet, then open this page again.'});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
-if('mediaSession' in navigator)for(const [k,f] of [['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
+const PARTS=[{"s": 0, "f": "The-Science-of-Recovery-Brian-Faul-Audiobook.mp3"}], TOTAL=18031.032, DIR='../audio/science-of-recovery/';
+const KEY='sor-audiobook-place-v1', ALBUM='The Science of Recovery', COVER='cover.jpg';
 </script>
+<script src="../../books/audio-player.js"></script>
 <script src="../../books/share.js"></script>
 </body>
 </html>

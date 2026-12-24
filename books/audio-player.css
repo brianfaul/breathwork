@@ -1,0 +1,13 @@
+/* The player on the single-file audiobook pages, drawn by audio-player.js */
+#player{margin:4px 0 16px}
+#now{font-size:16px;margin:0 0 8px}
+#seek{display:block;width:100%;height:36px;margin:0;accent-color:#f8d791}
+.times{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-variant-numeric:tabular-nums;color:#dbe6f7;margin:0 0 10px}
+#pp{background:#f8d791;color:#10244f;margin-bottom:0}
+.skips{display:flex;gap:10px;margin-top:10px}
+.skips button,#undo,#rate{min-height:48px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+.skips button{flex:1}
+#undo,#rate{display:block;width:100%;margin-top:10px}
+#undo{padding:9px 12px;border:2px solid #f8d791}
+#undo b,#undo span{display:block}
+#undo span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;color:#dbe6f7}
