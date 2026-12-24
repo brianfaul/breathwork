@@ -34,13 +34,6 @@ p{margin:0 0 16px}
 .read{color:#f8d791}
 .share-box a{color:#f8d791;font-weight:600}
 .note{font-size:16px;color:#dbe6f7}
-#player{margin:4px 0 16px}
-#seek{display:block;width:100%;height:32px;margin:0;accent-color:#f8d791}
-.times{display:flex;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums;color:#dbe6f7;margin:0 0 10px}
-#pp{background:#f8d791;color:#10244f;margin-bottom:0}
-#now{font-size:16px;margin:0 0 8px}
-.skips{display:flex;gap:10px;margin-top:10px}
-.skips button{flex:1;min-height:48px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:inherit;font-size:16px;cursor:pointer}
 ol{list-style:none;margin:0;padding:0;text-align:left}
 ol button{display:flex;gap:12px;justify-content:space-between;width:100%;min-height:48px;padding:11px 10px;border:0;border-top:1px solid #ffffff33;background:none;color:#fff;font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer}
 ol button.on{background:#ffffff26;font-weight:600}
@@ -49,6 +42,7 @@ ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
 .foot{margin-top:28px;font-size:15px;color:#dbe6f7}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="../books/audio-player.css">
 </head>
 <body>
 <main>
@@ -56,14 +50,7 @@ ol span{color:#dbe6f7;font-variant-numeric:tabular-nums;font-weight:400}
 <h1>The Map I Never Had</h1>
 <p>The whole audiobook, by Brian Faul.<br>About 16 hours</p>
 <button class="btn" id="play">Listen now</button>
-<div id="player" hidden>
-  <p id="now" role="status"></p>
-  <audio id="a" preload="none"></audio>
-  <input id="seek" type="range" min="0" step="1" value="0" aria-label="Place in the audiobook">
-  <div class="times"><span id="cur">0:00:00</span><span id="tot"></span></div>
-  <button class="btn" id="pp">Pause</button>
-  <div class="skips"><button id="back">Back 15 seconds</button><button id="fwd">Forward 30 seconds</button></div>
-</div>
+<div id="player" hidden></div>
 <button class="btn" id="home">Put on my home screen</button>
 <div id="homeHelp" role="status" hidden></div>
 <button class="btn" id="dl">Download the audiobook</button>
@@ -417,61 +404,10 @@ const PARTS=[
 "size": 17983211
 }
 ], TOTAL=59077.4, DIR='../audiobooks/audio/the-map/', HEAD="The-Map-I-Never-Had-Audiobook-1-start.mp3";
-const $=(id)=>document.getElementById(id), a=$('a'), KEY='map-audiobook-place-v1';
-let place=0, part=-1, pending=null, wanted=false, dragging=false, lastSave=0, now=-1;
-try{place=parseFloat(localStorage.getItem(KEY))||0}catch(e){}
-const fmt=(s)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
-const last=(list,t)=>{let k=0;list.forEach((c,i)=>{if(t>=c.s)k=i});return k};
-const time=()=>part<0?0:PARTS[part].s+(pending!=null?pending:a.currentTime);
-
-CH.forEach((c)=>{
-  const li=document.createElement('li'), b=document.createElement('button'), t=document.createElement('span');
-  b.textContent=c.t; t.textContent=fmt(c.s); b.append(t);
-  b.onclick=()=>start(c.s);
-  li.append(b); $('list').append(li); c.b=b;
-});
-$('seek').max=Math.floor(TOTAL); $('tot').textContent=fmt(TOTAL);
-// Go to a time in the whole book, opening the part it is in
-function go(t){
-  t=Math.min(Math.max(0,t),TOTAL-1);
-  const p=last(PARTS,t+0.05), x=Math.max(0,t-PARTS[p].s);
-  if(p!==part){part=p;pending=x;a.src=DIR+PARTS[p].f;a.load()}
-  else if(a.readyState>0)a.currentTime=x; else pending=x;
-  if(wanted)play();
-  mark();
-}
-function play(){wanted=true;a.play().catch((e)=>{if(e.name==='NotAllowedError'){wanted=false;$('pp').textContent='Play'}})}
-function start(t){
-  $('player').hidden=false; $('play').hidden=true;
-  wanted=true; go(t);
-}
-function mark(){
-  const t=time(), k=last(CH,t+0.3);
-  if(!dragging){$('seek').value=t;$('cur').textContent=fmt(t)}
-  if(k===now)return;
-  now=k; $('now').textContent=CH[k].t;
-  CH.forEach((c,i)=>c.b.classList.toggle('on',i===k));
-  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:CH[k].t,artist:'Brian Faul',album:'The Map I Never Had',artwork:[{src:new URL('../the-map-i-never-had/cover.jpg',location.href).href,type:'image/jpeg'}]});
-}
-function save(force){
-  if(part<0||pending!=null)return;
-  const n=Date.now(); if(!force&&n-lastSave<4000)return;
-  lastSave=n; try{localStorage.setItem(KEY,a.ended&&part===PARTS.length-1?0:time())}catch(e){}
-}
-if(place>10)$('play').textContent='Carry on listening';
-$('play').onclick=()=>start(place>10?place-3:0);
-$('pp').onclick=()=>{if(wanted){wanted=false;a.pause()}else if(a.ended)start(0);else play()};
-$('back').onclick=()=>go(time()-15);
-$('fwd').onclick=()=>go(time()+30);
-$('seek').addEventListener('input',()=>{dragging=true;$('cur').textContent=fmt(+$('seek').value)});
-$('seek').addEventListener('change',()=>{dragging=false;go(+$('seek').value)});
-a.addEventListener('loadedmetadata',()=>{if(pending!=null){const t=pending;pending=null;if(t>0)a.currentTime=t}});
-a.addEventListener('play',()=>{wanted=true;$('pp').textContent='Pause';mark()});
-a.addEventListener('pause',()=>{if(a.ended)return;if(pending==null)wanted=false;if(!wanted)$('pp').textContent='Play';save(true)});
-a.addEventListener('timeupdate',()=>{mark();save(false)});
-a.addEventListener('ended',()=>{if(part<PARTS.length-1){wanted=true;go(PARTS[part+1].s)}else{wanted=false;$('pp').textContent='Play';save(true)}});
-a.addEventListener('error',()=>{$('now').textContent='The audio did not load. Check your internet, then open this page again.'});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
+const KEY='map-audiobook-place-v1', ALBUM='The Map I Never Had', COVER='../the-map-i-never-had/cover.jpg';
+</script>
+<script src="../books/audio-player.js"></script>
+<script>
 // Download: fetch the parts and join them on the device into one file, with the cover and chapters of the whole book in front
 let busy=false;
 $('dl').onclick=async()=>{
@@ -500,7 +436,6 @@ $('dl').onclick=async()=>{
   }catch(e){msg.textContent='The download stopped. Check your internet and press Download again.'}
   busy=false;
 };
-if('mediaSession' in navigator)for(const [k,f] of [['play',play],['pause',()=>{wanted=false;a.pause()}],['seekbackward',()=>$('back').onclick()],['seekforward',()=>$('fwd').onclick()]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
 </script>
 <script src="../books/install-steps.js"></script>
 <script src="../books/install.js"></script>
