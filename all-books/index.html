@@ -17,6 +17,7 @@
 <link rel="icon" href="../books/img/app192.png">
 <link rel="apple-touch-icon" href="../books/img/app192.png">
 <link rel="stylesheet" href="../books/style.css">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 .top { max-width: 760px; margin: 0 auto; padding: calc(44px + env(safe-area-inset-top)) 22px 36px; text-align: center; }
 .group { margin: 52px 0 24px; font-size: 1.7rem; }
@@ -31,6 +32,8 @@
   <p class="by">Brian Faul, Recovery Coach</p>
   <p class="lead">Seven books for people recovering from addiction, for their families, and for those who work with them. Read them here or listen to them.</p>
   <button class="btn" id="share" data-share="Seven free recovery books by Brian Faul. Read or listen here:">Share these books</button>
+  <button class="btn" id="home" type="button"></button>
+  <div id="homeHelp" hidden></div>
 </header>
 <main>
   <h2 class="group">Addiction, trauma and recovery</h2>
@@ -150,5 +153,7 @@
   <p>© 2027 Brian Faul. All rights reserved. Please share these books: you may copy, print and pass them on free of charge, as long as you name Brian Faul as the author, do not change the words, and do not sell them or use them to make money.</p>
 </footer>
 <script src="../books/share.js"></script>
+<script src="../books/install-steps.js"></script>
+<script src="../books/install.js"></script>
 </body>
 </html>

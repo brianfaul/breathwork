@@ -1,0 +1,31 @@
+{
+  "name": "Free Recovery Books",
+  "short_name": "Recovery Books",
+  "description": "Free recovery books by Brian Faul, to read and listen to.",
+  "id": "/breathwork/all-books/",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070c1c",
+  "theme_color": "#070c1c",
+  "icons": [
+    {
+      "src": "../books/img/app192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "../books/img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "../books/img/app512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
